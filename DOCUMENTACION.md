@@ -37,14 +37,17 @@ Pagina Sangre de mi tierra/
 │   ├── js/main.js          ← interactividad
 │   ├── js/proyectos-datos.js ← LISTA DE PROYECTOS (se edita para sumar proyectos)
 │   ├── fonts/              ← tipografías .woff2
-│   └── img/                ← logo, favicon y (a futuro) fotos propias
+│   └── img/                ← fotos, logo (logo.png original, logo-web.png el que usa la web) y favicons
 │
 ├── tailwind.config.js      ← colores y fuentes de la marca
-├── package.json            ← comandos para compilar el CSS
+├── package.json            ← comandos (npm run build: compila CSS y arma public/)
+├── scripts/preparar-public.js ← arma la carpeta public/ para publicar
+├── public/                 ← (se genera sola) lo que se publica; no editar
 │
 ├── _headers                ← cabeceras de seguridad (Netlify / Cloudflare Pages)
 ├── vercel.json             ← cabeceras de seguridad (Vercel)
 ├── .htaccess               ← cabeceras de seguridad (hosting Apache / cPanel)
+├── favicon.ico             ← ícono de la pestaña del navegador
 ├── robots.txt, sitemap.xml ← para buscadores
 └── .gitignore              ← lo que no se sube al repositorio
 ```
@@ -156,7 +159,7 @@ Después de publicar, se puede verificar la seguridad en:
 - [ ] Poner los enlaces reales de Instagram / Facebook / Pinterest (o borrar los que no se usen).
 - [ ] Reemplazar `www.sangredemitierra.com` por el dominio real (las 4 páginas `.html`, `robots.txt`, `sitemap.xml`).
 - [ ] Subir una imagen `assets/img/og-imagen.jpg` (1200×630) para la vista previa al compartir.
-- [ ] Reemplazar el logo provisorio `assets/img/logo.svg` por el definitivo.
+- [x] Logo definitivo colocado (`assets/img/logo-web.png`, generado desde `logo.png`) y favicon creado.
 - [ ] Revisar textos de proyectos (los actuales son de ejemplo).
 - [ ] Correr `npm run build` después de cualquier cambio de clases.
 
@@ -164,8 +167,15 @@ Después de publicar, se puede verificar la seguridad en:
 
 ## 7. Cómo publicar
 
-Qué archivos subir: **todo menos** `node_modules/`, `src/`, `package.json`, `package-lock.json`, `tailwind.config.js`, `.git/` y los `.md`.
-(En Netlify/Vercel/Cloudflare no molesta subirlos, pero en un hosting tradicional conviene no hacerlo.)
+Al correr `npm run build` se genera la carpeta **`public/`** con solo lo que la web necesita (páginas, `assets/`, íconos, `robots.txt`, `sitemap.xml`). Los archivos internos (`src/`, `node_modules/`, `package.json`, los `.md`) **no** se publican. Ese armado lo hace `scripts/preparar-public.js`.
+
+### Publicar en Vercel (desde GitHub)
+1. Guardá los cambios en GitHub: en VS Code, panel **Control de código fuente** → escribí un mensaje → **Confirmar (Commit)** → **Sincronizar cambios (Push)**. Vercel solo ve lo que está en GitHub.
+2. En Vercel, el proyecto lee `vercel.json`, que ya le indica todo: comando `npm run build` y carpeta de salida `public`. Si en **Settings → Build and Deployment** hay valores escritos a mano en *Build Command* u *Output Directory*, borrálos (o apagá el "Override") para que use los de `vercel.json`. *Framework Preset*: **Other**.
+3. Cada push a GitHub vuelve a publicar la web sola.
+
+### Hosting tradicional (cPanel / Apache)
+Corré `npm run build` y subí **el contenido** de la carpeta `public/` (más el archivo `.htaccess`) a la carpeta `public_html` del hosting.
 
 | Opción | Costo | Cabeceras de seguridad |
 |---|---|---|
@@ -191,5 +201,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 17/12/2026 | 1.3 | Arreglo para Vercel: `npm run build` ahora arma la carpeta `public/` (script `scripts/preparar-public.js`) y `vercel.json` indica comando y carpeta de salida. |
+| 17/12/2026 | 1.2 | Logo definitivo (`assets/img/logo-web.png`, recortado en círculo con fondo transparente desde `logo.png`). Favicon nuevo con el monograma ST: `favicon.ico` (raíz), `assets/img/favicon-32.png` y `assets/img/apple-touch-icon.png` (ícono para celulares). |
 | 17/12/2026 | 1.1 | Sitio dividido en páginas (Inicio, Proyectos, Servicios, Estudio). Formulario pasado de Formspree a Web3Forms. Inicio con 3 proyectos destacados y contacto al final, en dos bloques. Proyectos centralizados en `proyectos-datos.js`. Foto de portada propia (`hero_portada.webp`). |
 | 17/12/2026 | 1.0 | Primera versión: estructura completa con Tailwind, navbar, hero, proyectos con filtros y modal, servicios, estudio, contacto, footer, WhatsApp, seguridad y documentación. |

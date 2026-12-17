@@ -7,3 +7,5 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Carpeta generada por "npm run build" para publicar (no se edita a mano)
+public/
