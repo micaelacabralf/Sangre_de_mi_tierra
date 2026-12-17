@@ -1,0 +1,13 @@
+{
+  "name": "sangre-de-mi-tierra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Sangre de mi tierra – diseño de parques y jardines",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

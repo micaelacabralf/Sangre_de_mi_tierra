@@ -1,0 +1,37 @@
+# ================================================================
+#  CONFIGURACIÓN PARA SERVIDORES APACHE (hostings tradicionales
+#  tipo cPanel: Hostinger, DonWeb, Ferozo, etc.)
+#  Mismas cabeceras de seguridad que _headers. Ver DOCUMENTACION.md
+# ================================================================
+
+# --- Forzar HTTPS (redirige http:// a https://) ---
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Cabeceras de seguridad ---
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Ocultar qué tecnología usa el servidor
+  Header unset X-Powered-By
+</IfModule>
+
+# --- No listar el contenido de carpetas ---
+Options -Indexes
+
+# --- Bloquear acceso a archivos internos del proyecto ---
+<FilesMatch "^(\.|package(-lock)?\.json|tailwind\.config\.js|DOCUMENTACION\.md|LEEME\.md|.*\.md)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /(\.git|node_modules|src)(/|$)
+
+# --- Página de error personalizada ---
+ErrorDocument 404 /404.html

@@ -1,0 +1,9 @@
+# Dependencias (se reinstalan con "npm install")
+node_modules/
+# Archivos de entorno: NUNCA subir claves o contraseñas al repositorio
+.env
+.env.*
+# Basura del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

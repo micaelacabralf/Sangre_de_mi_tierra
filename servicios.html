@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  ================================================================
+   SANGRE DE MI TIERRA – Diseño de parques y jardines
+   Página SERVICIOS (servicios.html)
+  ================================================================
+   Páginas del sitio:
+     index.html      → Inicio (portada + 3 proyectos destacados + contacto)
+     proyectos.html  → Todos los proyectos, con filtros
+     servicios.html  → Servicios
+     estudio.html    → El Estudio (nosotros)
+
+   Estructura de ESTA página:
+     1. Navbar
+     2. Encabezado de página
+     3. Servicios (4 bloques)
+     4. Llamado a la acción
+     5. Footer y botón de WhatsApp
+
+   Los estilos salen de assets/css/styles.css (generado con Tailwind
+   desde src/input.css). La interactividad está en assets/js/main.js.
+   Los proyectos se cargan desde assets/js/proyectos-datos.js.
+   Ver DOCUMENTACION.md para el detalle completo.
+  ================================================================
+-->
+<html lang="es" class="sin-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--
+      SEGURIDAD – Política de Seguridad de Contenido (CSP)
+      Le dice al navegador de qué sitios puede cargar cada cosa.
+      Todo lo que no esté en esta lista se bloquea, lo que evita que
+      se inyecte código malicioso (ataques XSS).
+        - script-src 'self'   → solo nuestros propios archivos .js (nada inline)
+        - style-src 'self'    → solo nuestro styles.css (nada de style="...")
+        - img-src             → imágenes propias + Unsplash (fotos de muestra)
+        - connect-src/form-action → solo se pueden enviar datos a Web3Forms
+      IMPORTANTE: cuando reemplaces las fotos de Unsplash por fotos propias
+      en assets/img/, podés borrar https://images.unsplash.com de img-src.
+      La misma política está también en los archivos de cabeceras del
+      servidor (_headers, .htaccess, vercel.json), que es lo ideal.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    />
+    <!-- SEGURIDAD – No enviar la dirección completa de nuestra página a otros sitios. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- SEO – Título y descripción que muestran Google y las redes sociales. -->
+    <title>Servicios | Sangre de mi tierra</title>
+    <meta
+      name="description"
+      content="Diseño paisajístico, ejecución de obras, sistemas de riego y mantenimiento de parques y jardines."
+    />
+    <meta name="theme-color" content="#204037" />
+    <!-- TODO al publicar: reemplazar por el dominio real -->
+    <link rel="canonical" href="https://www.sangredemitierra.com/servicios.html" />
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Servicios | Sangre de mi tierra" />
+    <meta property="og:description" content="Diseño de parques y jardines que conectan con la naturaleza." />
+    <meta property="og:url" content="https://www.sangredemitierra.com/servicios.html" />
+    <!-- TODO: subir una imagen propia de 1200x630 a assets/img/og-imagen.jpg -->
+    <meta property="og:image" content="https://www.sangredemitierra.com/assets/img/og-imagen.jpg" />
+
+    <!-- Ícono de la pestaña del navegador -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+    <!-- Precarga de fuentes principales para que el texto aparezca rápido -->
+    <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Hoja de estilos compilada por Tailwind (no editar a mano) -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+
+    <!-- JavaScript: "defer" hace que se ejecute cuando el HTML ya cargó.
+         El orden importa: primero la lista de proyectos, después main.js. -->
+    <script src="assets/js/proyectos-datos.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Enlace oculto para quienes navegan con teclado o lector de pantalla:
+         permite saltar el menú e ir directo al contenido. -->
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-pino focus:px-4 focus:py-2 focus:text-fondo"
+      >Saltar al contenido</a
+    >
+
+    <!-- ============================================================
+         2. NAVBAR (barra de navegación)
+         - Fija arriba (fixed top-0).
+         - Transparente sobre la foto del Hero; main.js le agrega la
+           clase "solida" al bajar, y ahí pasa a fondo claro con sombra.
+         - Las clases "group-[.solida]:..." cambian el color de los
+           enlaces según ese estado.
+         - El enlace de la página actual lleva la clase "activo" y
+           aria-current="page" (subrayado fijo).
+         - Este bloque se repite igual en todas las páginas: si cambiás
+           el menú, cambialo en index, proyectos, servicios y estudio.
+         ============================================================ -->
+    <header
+      id="navbar"
+      class="group fixed inset-x-0 top-0 z-50 transition-all duration-500 [&.solida]:bg-fondo/95 [&.solida]:shadow-sm [&.solida]:backdrop-blur"
+    >
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Menú principal">
+        <!-- Logo circular + nombre del estudio -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/img/logo.svg" alt="" width="56" height="56" class="h-12 w-12 md:h-14 md:w-14" />
+          <span class="leading-tight">
+            <span class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
+              >Sangre de mi tierra</span
+            >
+            <span class="block text-xs text-fondo/80 transition-colors duration-500 group-[.solida]:text-salvia"
+              >Diseño de parques y jardines</span
+            >
+          </span>
+        </a>
+
+        <!-- Enlaces de escritorio (se ocultan en celular: hidden md:flex) -->
+        <ul class="hidden items-center gap-8 text-fondo group-[.solida]:text-pino md:flex">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+          <li><a class="nav-link activo" href="servicios.html" aria-current="page">Servicios</a></li>
+          <li><a class="nav-link" href="estudio.html">Estudio</a></li>
+          <li><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+        </ul>
+
+        <!-- Botón hamburguesa (solo celular: md:hidden).
+             aria-expanded le avisa al lector de pantalla si el menú está abierto. -->
+        <button
+          id="btn-menu"
+          type="button"
+          class="p-2 text-fondo group-[.solida]:text-pino md:hidden"
+          aria-controls="menu-movil"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Menú desplegable de celular (oculto hasta tocar la hamburguesa) -->
+      <div id="menu-movil" class="hidden border-t border-arena/60 bg-fondo md:hidden">
+        <ul class="flex flex-col px-5 py-4 text-lg text-pino">
+          <li><a class="block py-3" href="index.html">Inicio</a></li>
+          <li><a class="block py-3" href="proyectos.html">Proyectos</a></li>
+          <li><a class="block py-3 text-tierra" href="servicios.html" aria-current="page">Servicios</a></li>
+          <li><a class="block py-3" href="estudio.html">Estudio</a></li>
+          <li><a class="block py-3" href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="contenido">
+
+    <main id="contenido">
+      <!-- ============================================================
+           ENCABEZADO DE PÁGINA
+           Franja verde pino arriba de todo. Sobre ella la navbar se ve
+           transparente con letras claras, igual que en la portada.
+           ============================================================ -->
+      <section class="bg-pino pb-20 pt-40 text-fondo md:pb-24 md:pt-48">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <span class="revelar mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-arena">Qué hacemos</span>
+          <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">Servicios</h1>
+          <p class="revelar mt-6 max-w-2xl text-lg text-fondo/80">Acompañamos cada proyecto desde la primera idea hasta que el jardín crece y madura.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SERVICIOS
+           4 bloques con íconos SVG dibujados a mano (no dependen de
+           librerías externas). Colores: salvia y tierra.
+           ============================================================ -->
+      <section id="servicios" class="bg-fondo py-20 md:py-28">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+
+          <ul class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Servicio: Diseño Paisajístico -->
+            <li class="revelar">
+              <svg class="mb-6 h-12 w-12" viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true">
+                <path class="stroke-salvia" d="M8 40h32M14 40V22l10-12 10 12v18" />
+                <path class="stroke-tierra" d="M20 40v-8a4 4 0 0 1 8 0v8" />
+              </svg>
+              <h3 class="font-serif text-2xl text-pino">Diseño Paisajístico</h3>
+              <p class="mt-3 leading-relaxed text-salvia">Anteproyecto, planos y renders del jardín, con selección de especies adaptadas al clima y al suelo.</p>
+            </li>
+            <!-- Servicio: Ejecución de Obras -->
+            <li class="revelar">
+              <svg class="mb-6 h-12 w-12" viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true">
+                <path class="stroke-salvia" d="M24 42V20" />
+                <path class="stroke-tierra" d="M24 20c0-7 5-12 12-12 0 7-5 12-12 12ZM24 26c0-6-4-10-10-10 0 6 4 10 10 10Z" />
+                <path class="stroke-salvia" d="M12 42h24" />
+              </svg>
+              <h3 class="font-serif text-2xl text-pino">Ejecución de Obras</h3>
+              <p class="mt-3 leading-relaxed text-salvia">Movimiento de suelo, plantación, senderos y equipamiento, con seguimiento en cada etapa.</p>
+            </li>
+            <!-- Servicio: Sistemas de Riego -->
+            <li class="revelar">
+              <svg class="mb-6 h-12 w-12" viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true">
+                <path class="stroke-tierra" d="M24 6s-12 14-12 22a12 12 0 0 0 24 0c0-8-12-22-12-22Z" />
+                <path class="stroke-salvia" d="M18 30a6 6 0 0 0 6 6" />
+              </svg>
+              <h3 class="font-serif text-2xl text-pino">Sistemas de Riego</h3>
+              <p class="mt-3 leading-relaxed text-salvia">Riego por goteo y aspersión automatizado, diseñado para cuidar el agua sin descuidar las plantas.</p>
+            </li>
+            <!-- Servicio: Asesoramiento y Mantenimiento -->
+            <li class="revelar">
+              <svg class="mb-6 h-12 w-12" viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true">
+                <circle class="stroke-salvia" cx="24" cy="24" r="16" />
+                <path class="stroke-tierra" d="M24 14v10l7 5" />
+              </svg>
+              <h3 class="font-serif text-2xl text-pino">Asesoramiento y Mantenimiento</h3>
+              <p class="mt-3 leading-relaxed text-salvia">Planes de cuidado por estación, poda y consultas para que el jardín siga sano con el tiempo.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           LLAMADO A LA ACCIÓN
+           Invita a escribir; lleva al formulario al final del Inicio.
+           ============================================================ -->
+      <section class="border-t border-arena/60 py-20 md:py-28">
+        <div class="revelar mx-auto max-w-3xl px-5 text-center">
+          <h2 class="titulo-seccion">Empecemos por tu jardín</h2>
+          <p class="mt-5 text-lg text-salvia">Escribinos y te asesoramos sobre el servicio que mejor se adapta a tu espacio.</p>
+          <a href="index.html#contacto" class="btn-primario mt-10">Contactanos</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         8. FOOTER (pie de página)
+         Fondo verde pino, textos en tono fondo/arena.
+         Los enlaces externos llevan rel="noopener noreferrer"
+         (buena práctica de seguridad al abrir otra pestaña).
+         TODO: reemplazar los enlaces de redes por los perfiles reales.
+         ============================================================ -->
+    <footer class="bg-pino text-fondo">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-16 md:grid-cols-3 md:px-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <img src="assets/img/logo.svg" alt="" width="48" height="48" class="h-12 w-12" />
+            <span class="font-serif text-2xl">Sangre de mi tierra</span>
+          </div>
+          <p class="mt-4 max-w-xs text-arena">Diseño de parques y jardines que conectan con la naturaleza.</p>
+        </div>
+
+        <nav aria-label="Enlaces del pie de página">
+          <h2 class="mb-4 text-xs uppercase tracking-[0.3em] text-arena">Navegación</h2>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-arena">Inicio</a></li>
+            <li><a href="proyectos.html" class="hover:text-arena">Proyectos</a></li>
+            <li><a href="servicios.html" class="hover:text-arena">Servicios</a></li>
+            <li><a href="estudio.html" class="hover:text-arena">Estudio</a></li>
+            <li><a href="index.html#contacto" class="hover:text-arena">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="mb-4 text-xs uppercase tracking-[0.3em] text-arena">Seguinos</h2>
+          <ul class="flex gap-5">
+            <li>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="block hover:text-arena">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="block hover:text-arena">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="block hover:text-arena">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M11 9.5c2-1.5 5-.5 5 2s-2 4-3.5 3.5M12 11l-2.5 9" stroke-linecap="round" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-fondo/15">
+        <p class="mx-auto max-w-7xl px-5 py-6 text-sm text-arena md:px-8">
+          © <span id="anio-actual">2026</span> Sangre de mi tierra. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+         9. BOTÓN FLOTANTE DE WHATSAPP
+         TODO: reemplazar 5490000000000 por el número real con código
+         de país, sin "+" ni espacios (ej. Argentina: 549 + área + número).
+         ============================================================ -->
+    <a
+      href="https://wa.me/5490000000000?text=Hola%2C%20quisiera%20consultar%20por%20un%20proyecto%20de%20jard%C3%ADn."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-110"
+      aria-label="Escribinos por WhatsApp"
+    >
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"
+        />
+      </svg>
+    </a>
+
+  </body>
+</html>

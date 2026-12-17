@@ -1,0 +1,187 @@
+/* ============================================================
+   HOJA DE ESTILOS FUENTE – Sangre de mi tierra
+   ============================================================
+   Este es el archivo que se EDITA. Tailwind lo procesa y genera
+   assets/css/styles.css (el que carga la página), ya minificado.
+   No edites styles.css a mano: se sobrescribe en cada build.
+
+   Comando:  npm run build
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. TIPOGRAFÍAS LOCALES
+   Las fuentes están guardadas en assets/fonts para no depender
+   de Google Fonts (más privacidad para las visitas, más rápido
+   y permite una política de seguridad CSP más estricta).
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+/* ------------------------------------------------------------
+   2. CAPAS DE TAILWIND
+   base = estilos de reseteo, components = piezas reutilizables,
+   utilities = las clases utilitarias (bg-, text-, p-, etc.)
+   ------------------------------------------------------------ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------
+   3. ESTILOS BASE DEL SITIO
+   ------------------------------------------------------------ */
+@layer base {
+  /* Desplazamiento suave al tocar un enlace del menú (#proyectos, etc.)
+     y margen para que la navbar fija no tape el título de la sección. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-fondo font-sans text-pino antialiased;
+  }
+
+  /* Contorno visible al navegar con teclado (accesibilidad). */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-tierra;
+  }
+
+  /* Si la persona pidió "reducir movimiento" en su sistema,
+     se desactivan animaciones y el scroll suave. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   4. COMPONENTES REUTILIZABLES
+   Clases propias que agrupan varias utilidades de Tailwind,
+   para no repetir lo mismo en el HTML.
+   ------------------------------------------------------------ */
+@layer components {
+  /* Botón principal (CTA): tierra con hover a verde pino. */
+  .btn-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-tierra px-8 py-3.5
+      text-sm font-medium uppercase tracking-[0.15em] text-fondo
+      transition-colors duration-300 hover:bg-pino;
+  }
+
+  /* Etiqueta pequeña sobre los títulos de sección ("Portfolio", "Qué hacemos"...). */
+  .etiqueta {
+    @apply mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-salvia;
+  }
+
+  /* Título grande de cada sección. */
+  .titulo-seccion {
+    @apply font-serif text-4xl font-medium leading-tight text-pino md:text-5xl;
+  }
+
+  /* Enlaces del menú principal. El color cambia según el estado
+     de la navbar (transparente sobre la foto o sólida al bajar). */
+  .nav-link {
+    @apply relative py-1 text-[0.95rem] transition-colors duration-300;
+  }
+  /* Línea fina que aparece debajo del enlace al pasar el mouse
+     o cuando la sección está activa. */
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 h-px w-0 bg-current transition-all duration-300 content-[''];
+  }
+  .nav-link:hover::after,
+  .nav-link.activo::after {
+    @apply w-full;
+  }
+
+  /* Botones de filtro de la galería de proyectos. */
+  .filtro {
+    @apply border-b border-transparent pb-1 text-sm text-salvia transition-colors duration-300 hover:text-pino;
+  }
+  .filtro[aria-pressed='true'] {
+    @apply border-tierra text-pino;
+  }
+
+  /* Campos del formulario de contacto: solo línea inferior. */
+  .campo {
+    @apply w-full border-0 border-b border-salvia bg-transparent px-0 py-3 text-pino
+      placeholder:text-salvia/70 transition-colors duration-300
+      focus:border-tierra focus:outline-none focus:ring-0;
+  }
+  /* Campo con error de validación (lo marca main.js). */
+  .campo[aria-invalid='true'] {
+    @apply border-red-700;
+  }
+
+  /* Animación de aparición al hacer scroll.
+     Estado inicial: invisible y un poco más abajo.
+     main.js agrega la clase .visible cuando el bloque entra en pantalla. */
+  .revelar {
+    @apply translate-y-6 opacity-0 transition-all duration-900 ease-out;
+  }
+  .revelar.visible {
+    @apply translate-y-0 opacity-100;
+  }
+  /* Si JavaScript está desactivado, se muestra todo igual. */
+  .sin-js .revelar {
+    @apply translate-y-0 opacity-100;
+  }
+
+  /* Fondo oscuro detrás del modal de proyectos (<dialog>). */
+  .modal-proyecto::backdrop {
+    background: rgb(32 64 55 / 0.75);
+    backdrop-filter: blur(4px);
+  }
+}

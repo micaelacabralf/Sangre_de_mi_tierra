@@ -1,0 +1,24 @@
+# ================================================================
+#  CABECERAS DE SEGURIDAD – para Netlify o Cloudflare Pages
+#  (estos servicios leen este archivo automáticamente al publicar)
+# ================================================================
+#  Content-Security-Policy  → qué recursos puede cargar la página
+#  Strict-Transport-Security → obliga a usar siempre HTTPS
+#  X-Content-Type-Options   → el navegador no "adivina" tipos de archivo
+#  X-Frame-Options          → nadie puede meter el sitio dentro de otro (clickjacking)
+#  Referrer-Policy          → no filtra la URL completa a otros sitios
+#  Permissions-Policy       → desactiva cámara, micrófono, ubicación, etc.
+#  Cross-Origin-Opener-Policy → aísla la pestaña de ventanas de otros sitios
+# ================================================================
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Archivos estáticos: se guardan en caché 1 año (cambian de nombre si se actualizan)
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

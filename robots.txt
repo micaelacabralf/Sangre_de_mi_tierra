@@ -1,0 +1,6 @@
+# Permite que los buscadores indexen todo el sitio.
+User-agent: *
+Allow: /
+
+# TODO: cambiar por el dominio real al publicar
+Sitemap: https://www.sangredemitierra.com/sitemap.xml
