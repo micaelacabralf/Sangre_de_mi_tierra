@@ -6,14 +6,16 @@
   ================================================================
    Páginas del sitio:
      index.html      → Inicio (portada + 3 proyectos destacados + contacto)
-     sobre-mi.html   → Sobre mí
+     sobre-mi.html   → Sobre mí (quiénes somos y filosofía)
+     servicios.html  → Servicios (qué hacemos y cómo trabajamos)
      proyectos.html  → Todos los proyectos, con filtros
 
    Estructura de ESTA página:
      1. Navbar
      2. Encabezado de página
-     3. Sobre mí (foto + filosofía)
-     4. Footer y botón de WhatsApp
+     3. Quiénes somos (foto + texto)
+     4. Nuestra filosofía (texto + 3 pilares)
+     5. Footer y botón de WhatsApp
 
    Los estilos salen de assets/css/styles.css (generado con Tailwind
    desde src/input.css). La interactividad está en assets/js/main.js.
@@ -49,7 +51,7 @@
     <title>Sobre mí | Sangre de mi tierra</title>
     <meta
       name="description"
-      content="Conocé a Sangre de mi tierra: diseño de parques y jardines a medida, con especies nativas y adaptadas y conexión con el entorno."
+      content="Sangre de mi tierra: diseño de parques y jardines en Santa Rosa, La Pampa. Aylén Sosa Cañas, técnica en Composición de Parques y Jardines."
     />
     <meta name="theme-color" content="#204037" />
     <!-- TODO al publicar: reemplazar por el dominio real -->
@@ -140,6 +142,7 @@
         <ul class="hidden items-center gap-8 text-fondo group-[.solida]:text-pino md:flex">
           <li><a class="nav-link" href="index.html">Inicio</a></li>
           <li><a class="nav-link activo" href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+          <li><a class="nav-link" href="servicios.html">Servicios</a></li>
           <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
           <li><a class="nav-link" href="index.html#contacto">Contacto</a></li>
         </ul>
@@ -172,6 +175,7 @@
         <ul class="flex flex-col px-5 py-4 text-lg text-pino">
           <li><a class="block py-3" href="index.html">Inicio</a></li>
           <li><a class="block py-3 text-tierra" href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+          <li><a class="block py-3" href="servicios.html">Servicios</a></li>
           <li><a class="block py-3" href="proyectos.html">Proyectos</a></li>
           <li><a class="block py-3" href="index.html#contacto">Contacto</a></li>
         </ul>
@@ -186,19 +190,19 @@
            ============================================================ -->
       <section class="bg-pino pb-20 pt-40 text-fondo md:pb-24 md:pt-48">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
-          <span class="revelar mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-arena">Quién soy</span>
-          <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">Sobre mí</h1>
-          <p class="revelar mt-6 max-w-2xl text-lg text-fondo/80">Diseño de paisaje con raíz en la tierra.</p>
+          <span class="revelar mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-arena">
+            Quiénes somos
+          </span>
+          <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">Sangre de mi tierra</h1>
+          <p class="revelar mt-6 max-w-2xl text-lg text-arena">Diseño de parques y jardines en Santa Rosa, La Pampa</p>
         </div>
       </section>
 
       <!-- ============================================================
-           SOBRE MÍ
+           QUIÉNES SOMOS
            Dos columnas en escritorio: foto a la izquierda, texto a la
            derecha. Fondo arena suave (bg-arena/25).
            Foto: assets/img/sobre-mi.webp (Aylén en un trabajo propio).
-           TEXTO PROVISORIO: los párrafos de la columna derecha se
-           reemplazan por el texto definitivo de "quiénes somos".
            ============================================================ -->
       <section id="sobre-mi" class="bg-arena/25 py-24 md:py-32">
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
@@ -213,26 +217,76 @@
             />
           </div>
           <div class="revelar">
-            <span class="etiqueta">Mi filosofía</span>
-            <h2 class="titulo-seccion">Diseño con la tierra, no contra ella</h2>
+            <span class="etiqueta">Quiénes somos</span>
+            <h2 class="titulo-seccion">
+              Espacios únicos, en coherencia
+              <em class="text-tierra">con vos y con la naturaleza</em>
+            </h2>
             <div class="mt-8 space-y-5 text-lg leading-relaxed text-salvia">
               <p>
-                En
+                No solo colocamos plantas: también generamos
+                <strong class="font-medium text-pino">ecosistemas que perduran en el tiempo.</strong>
+              </p>
+              <p>
+                Soy
+                <strong class="font-medium text-pino">
+                  Aylén Sosa Cañas, técnica en Composición de Parques y Jardines.
+                </strong>
+              </p>
+              <p>
                 <strong class="font-medium text-pino">Sangre de mi tierra</strong>
-                creo que cada jardín empieza por escuchar el lugar: su clima, su suelo, su luz y la forma en que las
-                personas lo van a vivir.
-              </p>
-              <p>
-                Trabajo con especies nativas y adaptadas, que necesitan menos agua y menos mantenimiento, y que
-                devuelven vida al entorno atrayendo aves y polinizadores.
-              </p>
-              <p>
-                Cada proyecto es único y a medida. No repito recetas: busco que el paisaje se sienta propio, como si
-                siempre hubiera estado ahí.
+                nació del amor por la naturaleza y de la necesidad de crear con compromiso, desde la capacitación y el
+                respeto por cada espacio.
               </p>
             </div>
-            <a href="index.html#contacto" class="btn-primario mt-10">Hablemos de tu proyecto</a>
           </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           NUESTRA FILOSOFÍA
+           Texto centrado y tres pilares del diseño (bajo mantenimiento,
+           creatividad y líneas orgánicas). Fondo claro.
+           ============================================================ -->
+      <section id="filosofia" class="py-24 md:py-32">
+        <div class="mx-auto max-w-4xl px-5 text-center md:px-8">
+          <span class="etiqueta revelar">Nuestra filosofía</span>
+          <h2 class="titulo-seccion revelar">
+            Cada jardín es un
+            <em class="text-tierra">ecosistema vivo</em>
+          </h2>
+          <p class="revelar mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-salvia">
+            Nuestros diseños unen bajo mantenimiento, creatividad y líneas orgánicas, para generar espacios de reflexión
+            y conexión con la naturaleza. Cada proyecto es único, como cada cliente: pensamos cada jardín en un vínculo
+            con quien lo habita.
+          </p>
+        </div>
+
+        <!-- Tres pilares -->
+        <ul class="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-6 px-5 md:grid-cols-3 md:px-8">
+          <li class="revelar border-t-2 border-tierra bg-arena/25 p-8">
+            <h3 class="font-serif text-2xl font-medium text-pino">Bajo mantenimiento</h3>
+            <p class="mt-3 leading-relaxed text-salvia">
+              Especies adaptadas al lugar, que se ven bien todo el año con poco cuidado.
+            </p>
+          </li>
+          <li class="revelar border-t-2 border-tierra bg-arena/25 p-8">
+            <h3 class="font-serif text-2xl font-medium text-pino">Creatividad</h3>
+            <p class="mt-3 leading-relaxed text-salvia">
+              Diseños a medida, sin recetas: cada espacio tiene su propia identidad.
+            </p>
+          </li>
+          <li class="revelar border-t-2 border-tierra bg-arena/25 p-8">
+            <h3 class="font-serif text-2xl font-medium text-pino">Líneas orgánicas</h3>
+            <p class="mt-3 leading-relaxed text-salvia">
+              Formas que siguen a la naturaleza e invitan a recorrer y a quedarse.
+            </p>
+          </li>
+        </ul>
+
+        <div class="revelar mt-16 flex flex-wrap justify-center gap-4 px-5">
+          <a href="servicios.html" class="btn-primario">Conocé nuestros servicios</a>
+          <a href="index.html#contacto" class="btn-secundario">Hablemos de tu proyecto</a>
         </div>
       </section>
     </main>

@@ -22,7 +22,7 @@ const raiz = path.join(__dirname, '..');
 const destino = path.join(raiz, 'public');
 
 // Páginas que se publican (las que no estén acá NO se publican).
-const PAGINAS = ['index.html', 'sobre-mi.html', 'proyectos.html', '404.html'];
+const PAGINAS = ['index.html', 'sobre-mi.html', 'servicios.html', 'proyectos.html', '404.html'];
 // Otros archivos sueltos de la raíz.
 const OTROS = ['favicon.ico', 'robots.txt', 'sitemap.xml', '_headers'];
 

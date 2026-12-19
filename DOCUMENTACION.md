@@ -10,11 +10,11 @@ Actualizalo cada vez que hagas un cambio importante (ver "Registro de cambios" a
 
 | Tema | Detalle |
 |---|---|
-| Tipo de sitio | Sitio de 3 páginas (Inicio, Sobre mí, Proyectos) + Contacto al final del Inicio, sin tienda ni precios |
+| Tipo de sitio | Sitio de 4 páginas (Inicio, Sobre mí, Servicios, Proyectos) + Contacto al final del Inicio, sin tienda ni precios |
 | Tecnologías | HTML5 semántico, Tailwind CSS 3 (compilado), JavaScript puro |
 | Tipografías | Cormorant Garamond (títulos) y Plus Jakarta Sans (textos), alojadas en el propio sitio |
 | Formulario | Web3Forms (falta poner la Access Key) |
-| Estado | Versión 1.4 – 3 páginas, portada y logo propios, proyectos de muestra |
+| Estado | Versión 2.0 – 4 páginas, fotos y textos propios (faltan datos de cada proyecto) |
 
 ---
 
@@ -23,7 +23,8 @@ Actualizalo cada vez que hagas un cambio importante (ver "Registro de cambios" a
 ```
 Pagina Sangre de mi tierra/
 ├── index.html              ← Inicio: portada + 3 proyectos destacados + contacto
-├── sobre-mi.html           ← sobre mí
+├── sobre-mi.html           ← sobre mí (quiénes somos y filosofía)
+├── servicios.html          ← servicios (qué hacemos y cómo trabajamos)
 ├── proyectos.html          ← todos los proyectos, con filtros
 ├── 404.html                ← página de "no encontrado"
 ├── DOCUMENTACION.md        ← este archivo
@@ -57,15 +58,16 @@ Pagina Sangre de mi tierra/
 
 Cada archivo tiene al principio un comentario con su estructura, y cada sección tiene su propio comentario. El código está formateado con [Prettier](https://prettier.io) (si usás VS Code, la extensión "Prettier" lo mantiene ordenado al guardar).
 
-**Menú:** Inicio · Sobre mí · Proyectos · Contacto
+**Menú:** Inicio · Sobre mí · Servicios · Proyectos · Contacto
 
 | Página | Contenido |
 |---|---|
 | `index.html` (Inicio) | Portada con la foto `banner.webp` (título y subtítulo, sin botón) → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final (datos de contacto + formulario) |
-| `sobre-mi.html` | Encabezado, foto + texto en primera persona sobre la filosofía de trabajo y botón a contacto |
+| `sobre-mi.html` | Encabezado "Quiénes somos", foto de Aylén + presentación, "Nuestra filosofía" con 3 pilares (bajo mantenimiento, creatividad, líneas orgánicas) y botones a Servicios y Contacto |
+| `servicios.html` | Encabezado, "Qué hacemos" (5 servicios en tarjetas), "Cómo trabajamos" (4 pasos sobre fondo verde) y frase de cierre con botón a Contacto |
 | `proyectos.html` | Encabezado, **todos** los proyectos con filtros (Todos, Jardines Residenciales, Parques, Espacios Verdes), ficha en ventana emergente y llamado a contactar |
 
-En todas las páginas se repiten igual: la **navbar**, el **footer** (compacto: descripción | logo + Instagram | contacto, y derechos centrados abajo) y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html` y `proyectos.html`.
+En todas las páginas se repiten igual: la **navbar**, el **footer** (compacto: descripción | logo + Instagram | contacto, y derechos centrados abajo) y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html`, `servicios.html` y `proyectos.html`.
 
 El menú "Contacto" lleva a `index.html#contacto` (el final del Inicio).
 La navbar es transparente sobre la portada o el encabezado verde y se vuelve sólida al bajar. El enlace de la página actual queda subrayado.
@@ -90,6 +92,7 @@ Los originales pesados se quedan en la carpeta como respaldo pero **no se public
 | `fondo` | `#F2F2F2` | Fondo principal |
 | `pino` | `#204037` | Textos principales, footer |
 | `salvia` | `#5C736C` | Subtítulos, textos secundarios |
+| `tierra-oscuro` | `#8A5A3F` | Etiquetas chicas sobre títulos ("QUIÉNES SOMOS"), botón secundario |
 | `tierra` | `#A67458` | Botones y destacados |
 | `arena` | `#D9BBA9` | Fondos secundarios y bordes |
 
@@ -168,7 +171,7 @@ Después de publicar, se puede verificar la seguridad en:
 
 - [x] Fotos propias en proyectos y en "Sobre mí"; Unsplash quitado de la CSP.
 - [ ] Completar títulos, ubicación, año y superficie de cada proyecto (hoy son provisorios) en `proyectos-datos.js`.
-- [ ] Escribir el texto definitivo de "Sobre mí".
+- [x] Texto definitivo de "Sobre mí" y página Servicios.
 - [ ] Pedir la Access Key en [Web3Forms](https://web3forms.com) y reemplazar `TU_ACCESS_KEY_WEB3FORMS` en `index.html` (ver sección 4, "Conectar el formulario").
 - [x] WhatsApp de Aylén cargado: 2954-269778 (`wa.me/5492954269778`).
 - [x] Email (Ay.len.sosa3130@gmail.com), teléfono e Instagram cargados en Contacto y en el pie.
@@ -217,6 +220,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 2.0 | Textos propios en Sobre mí (quiénes somos y filosofía). Nueva página Servicios (qué hacemos y cómo trabajamos) y su lugar en el menú. Etiquetas de sección en color tierra oscuro y palabras destacadas de los títulos en tierra, para que resalten. Nuevo botón secundario. |
 | 19/12/2026 | 1.9 | Fotos reales: 25 fotos agrupadas en 16 proyectos (`assets/img/proyectos/`), con galería en el modal (flechas, contador y teclado). Nueva categoría y filtro "Ambientación". Foto propia en Sobre mí. Se quitó Unsplash de la CSP: la web solo carga imágenes propias. |
 | 19/12/2026 | 1.8 | Pie más compacto: una fila con descripción, logo + Instagram al centro y contacto; derechos centrados. Se quitó WhatsApp del pie (ya está el botón flotante). |
 | 19/12/2026 | 1.7 | Pie de página nuevo: logo centrado, Instagram y WhatsApp, descripción con el nombre de Aylén Sosa Cañas y datos de contacto. Datos reales de contacto (email, WhatsApp 2954-269778, Instagram @sangredemitierra.lp) en el pie, la sección Contacto y el botón flotante. |

@@ -27,6 +27,7 @@ module.exports = {
         pino: '#204037', // Verde pino: textos principales, navbar activa, footer
         salvia: '#5C736C', // Gris verdoso: subtítulos, etiquetas, texto secundario
         tierra: '#A67458', // Tierra/óxido: botones CTA, enlaces activos, destaques
+        'tierra-oscuro': '#8A5A3F', // Tierra más oscuro: etiquetas chicas (se lee mejor sobre fondo claro)
         arena: '#D9BBA9', // Arena claro: fondos secundarios, tarjetas, bordes
       },
 

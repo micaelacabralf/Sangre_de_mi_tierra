@@ -122,8 +122,15 @@
   }
 
   /* Etiqueta pequeña sobre los títulos de sección ("Portfolio", "Qué hacemos"...). */
+  /* Botón secundario: solo borde, para acompañar al principal */
+  .btn-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-tierra-oscuro px-8 py-3.5
+      text-sm font-medium uppercase tracking-[0.15em] text-tierra-oscuro transition-colors duration-300
+      hover:bg-tierra hover:text-fondo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tierra;
+  }
+
   .etiqueta {
-    @apply mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-salvia;
+    @apply mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-tierra-oscuro;
   }
 
   /* Título grande de cada sección. */
