@@ -15,7 +15,7 @@
      2. Encabezado de página
      3. Qué hacemos (5 servicios)
      4. Cómo trabajamos (4 pasos)
-     5. Cierre con botón a Contacto
+     5. Frase de cierre
      6. Footer y botón de WhatsApp
 
    Los estilos salen de assets/css/styles.css (generado con Tailwind
@@ -190,7 +190,10 @@
       <section class="bg-pino pb-20 pt-40 text-fondo md:pb-24 md:pt-48">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
           <span class="revelar mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-arena">Servicios</span>
-          <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">Qué hacemos</h1>
+          <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">
+            Del diseño
+            <em class="text-arena">a la obra verde</em>
+          </h1>
           <p class="revelar mt-6 max-w-2xl text-lg text-arena">
             Acompañamos todo el proceso: desde la primera visita hasta el mantenimiento del jardín.
           </p>
@@ -198,21 +201,13 @@
       </section>
 
       <!-- ============================================================
-           QUÉ HACEMOS
+           QUÉ HACEMOS (el título está en el encabezado verde de arriba)
            Una tarjeta por servicio. Para agregar uno, copiá un <li>
            completo y cambiá el título y el texto.
            ============================================================ -->
       <section id="que-hacemos" class="py-24 md:py-32">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
-          <div class="revelar max-w-2xl">
-            <span class="etiqueta">Qué hacemos</span>
-            <h2 class="titulo-seccion">
-              Del diseño
-              <em class="text-tierra">a la obra verde</em>
-            </h2>
-          </div>
-
-          <ul class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <li class="revelar border-t-2 border-tierra bg-arena/25 p-8">
               <span class="font-serif text-4xl text-tierra" aria-hidden="true">01</span>
               <h3 class="mt-4 font-serif text-2xl font-medium text-pino">Diseño de parques y jardines</h3>
@@ -299,7 +294,7 @@
 
       <!-- ============================================================
            CIERRE
-           Frase final y botón a Contacto.
+           Frase final.
            ============================================================ -->
       <section class="py-24 md:py-28">
         <div class="revelar mx-auto max-w-3xl px-5 text-center md:px-8">
@@ -307,7 +302,6 @@
             Desde la capacitación, el amor y el compromiso, creamos jardines
             <em class="text-tierra">que se ven bien todo el año.</em>
           </p>
-          <a href="index.html#contacto" class="btn-primario mt-10">Pedí tu presupuesto</a>
         </div>
       </section>
     </main>

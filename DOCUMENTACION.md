@@ -63,8 +63,8 @@ Cada archivo tiene al principio un comentario con su estructura, y cada sección
 | Página | Contenido |
 |---|---|
 | `index.html` (Inicio) | Portada con la foto `banner.webp` (título y subtítulo, sin botón) → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final (datos de contacto + formulario) |
-| `sobre-mi.html` | Encabezado "Quiénes somos", foto de Aylén + presentación, "Nuestra filosofía" con 3 pilares (bajo mantenimiento, creatividad, líneas orgánicas) y botones a Servicios y Contacto |
-| `servicios.html` | Encabezado, "Qué hacemos" (5 servicios en tarjetas), "Cómo trabajamos" (4 pasos sobre fondo verde) y frase de cierre con botón a Contacto |
+| `sobre-mi.html` | Encabezado "Quiénes somos", foto de Aylén + presentación, "Nuestra filosofía" con 3 pilares (bajo mantenimiento, creatividad, líneas orgánicas) |
+| `servicios.html` | Encabezado, Encabezado verde "Del diseño a la obra verde", 5 servicios en tarjetas, "Cómo trabajamos" (4 pasos sobre fondo verde) y frase de cierre |
 | `proyectos.html` | Encabezado, **todos** los proyectos con filtros (Todos, Jardines Residenciales, Parques, Espacios Verdes), ficha en ventana emergente y llamado a contactar |
 
 En todas las páginas se repiten igual: la **navbar**, el **footer** (compacto: descripción | logo + Instagram | contacto, y derechos centrados abajo) y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html`, `servicios.html` y `proyectos.html`.
@@ -220,6 +220,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 2.1 | Se quitaron los botones de Sobre mí, Servicios ("Pedí tu presupuesto") y Proyectos ("Contactanos"): el contacto ya está en el menú. En Servicios queda un solo título, "Del diseño a la obra verde", en el encabezado verde. |
 | 19/12/2026 | 2.0 | Textos propios en Sobre mí (quiénes somos y filosofía). Nueva página Servicios (qué hacemos y cómo trabajamos) y su lugar en el menú. Etiquetas de sección en color tierra oscuro y palabras destacadas de los títulos en tierra, para que resalten. Nuevo botón secundario. |
 | 19/12/2026 | 1.9 | Fotos reales: 25 fotos agrupadas en 16 proyectos (`assets/img/proyectos/`), con galería en el modal (flechas, contador y teclado). Nueva categoría y filtro "Ambientación". Foto propia en Sobre mí. Se quitó Unsplash de la CSP: la web solo carga imágenes propias. |
 | 19/12/2026 | 1.8 | Pie más compacto: una fila con descripción, logo + Instagram al centro y contacto; derechos centrados. Se quitó WhatsApp del pie (ya está el botón flotante). |
