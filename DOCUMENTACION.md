@@ -65,7 +65,7 @@ Cada archivo tiene al principio un comentario con su estructura, y cada sección
 | `sobre-mi.html` | Encabezado, foto + texto en primera persona sobre la filosofía de trabajo y botón a contacto |
 | `proyectos.html` | Encabezado, **todos** los proyectos con filtros (Todos, Jardines Residenciales, Parques, Espacios Verdes), ficha en ventana emergente y llamado a contactar |
 
-En todas las páginas se repiten igual: la **navbar**, el **footer** y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html` y `proyectos.html`.
+En todas las páginas se repiten igual: la **navbar**, el **footer** (logo centrado, redes, descripción, datos de contacto y derechos) y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html` y `proyectos.html`.
 
 El menú "Contacto" lleva a `index.html#contacto` (el final del Inicio).
 La navbar es transparente sobre la portada o el encabezado verde y se vuelve sólida al bajar. El enlace de la página actual queda subrayado.
@@ -165,9 +165,9 @@ Después de publicar, se puede verificar la seguridad en:
 
 - [ ] Reemplazar las fotos de Unsplash de proyectos y de "Sobre mí" por fotos propias en `.webp` y quitar `https://images.unsplash.com` de la CSP (en `index.html`, `_headers`, `vercel.json`, `.htaccess`).
 - [ ] Pedir la Access Key en [Web3Forms](https://web3forms.com) y reemplazar `TU_ACCESS_KEY_WEB3FORMS` en `index.html` (ver sección 4, "Conectar el formulario").
-- [ ] Reemplazar el número de WhatsApp `5490000000000` (formato: 549 + código de área + número, sin espacios).
-- [ ] Poner email y datos de contacto reales en la sección Contacto.
-- [ ] Poner los enlaces reales de Instagram / Facebook / Pinterest (o borrar los que no se usen).
+- [x] WhatsApp de Aylén cargado: 2954-269778 (`wa.me/5492954269778`).
+- [x] Email (Ay.len.sosa3130@gmail.com), teléfono e Instagram cargados en Contacto y en el pie.
+- [x] Redes: Instagram @sangredemitierra.lp y WhatsApp (se quitaron Facebook y Pinterest).
 - [ ] Reemplazar `www.sangredemitierra.com` por el dominio real (las páginas `.html`, `robots.txt`, `sitemap.xml`).
 - [ ] Subir una imagen `assets/img/og-imagen.jpg` (1200×630) para la vista previa al compartir.
 - [x] Logo definitivo colocado (`assets/img/logo-web.png`, generado desde `logo.png`) y favicon creado.
@@ -212,6 +212,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 1.7 | Pie de página nuevo: logo centrado, Instagram y WhatsApp, descripción con el nombre de Aylén Sosa Cañas y datos de contacto. Datos reales de contacto (email, WhatsApp 2954-269778, Instagram @sangredemitierra.lp) en el pie, la sección Contacto y el botón flotante. |
 | 19/12/2026 | 1.6 | Portada: sombra del texto más marcada, foto un poco más oscura y se quitó el botón "Ver Proyectos" (ya hay otros enlaces a proyectos). |
 | 19/12/2026 | 1.5 | Sombra suave en el título y subtítulo de la portada (clase `sombra-texto` en `src/input.css`). Se corrigió una etiqueta `<main>` duplicada y se ordenó/indentó todo el HTML y JS con Prettier. Se borraron `servicios.html` y `estudio.html`. |
 | 19/12/2026 | 1.4 | Se quitó la página Servicios y sus enlaces. Menú nuevo: Inicio, Sobre mí, Proyectos, Contacto. `estudio.html` pasa a `sobre-mi.html` (texto en primera persona). Portada con la foto `banner`. Logo en alta calidad (`logo-sitio.png`) y favicons regenerados. `npm run build` publica solo las páginas de la lista y las imágenes que se usan. |
