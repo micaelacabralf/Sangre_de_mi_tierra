@@ -10,7 +10,7 @@
  *    4. Armado de las tarjetas de proyectos (desde proyectos-datos.js)
  *    5. Animaciones de aparición (IntersectionObserver)
  *    6. Filtros de proyectos
- *    7. Modal (ficha técnica de cada proyecto)
+ *    7. Modal (ficha técnica y galería de fotos de cada proyecto)
  *    8. Formulario de contacto: validación y envío seguro
  *    9. Año actual en el footer
  *
@@ -101,7 +101,11 @@ const NOMBRE_CATEGORIA = {
   residencial: 'Jardín residencial',
   parque: 'Parque',
   'espacio-verde': 'Espacio verde',
+  ambientacion: 'Ambientación',
 };
+
+// Guarda la lista de fotos de cada tarjeta para que la use la galería del modal.
+const FOTOS_DE_TARJETA = new WeakMap();
 
 function dibujarProyectos() {
   const grilla = document.getElementById('grilla-proyectos');
@@ -134,7 +138,10 @@ function dibujarProyectos() {
     // Foto con zoom suave al pasar el mouse
     const marco = crear('div', 'relative aspect-[4/3] overflow-hidden bg-arena/40');
     const img = crear('img', 'h-full w-full object-cover transition-transform duration-700 group-hover:scale-105');
-    img.src = p.imagen;
+    // Fotos del proyecto: "imagenes" (lista) o, en proyectos viejos, "imagen" (una sola).
+    const fotos = Array.isArray(p.imagenes) && p.imagenes.length ? p.imagenes : [p.imagen].filter(Boolean);
+    FOTOS_DE_TARJETA.set(li, fotos);
+    img.src = fotos[0] || '';
     img.alt = p.alt || p.titulo;
     img.loading = 'lazy';
     img.width = 1200;
@@ -156,8 +163,19 @@ function dibujarProyectos() {
 
     // Título y línea "Ubicación · Categoría"
     const titulo = crear('h3', 'proyecto-titulo mt-5 font-serif text-2xl text-pino', p.titulo);
-    const ciudad = (p.ubicacion || '').split(',')[0];
-    const sub = crear('p', 'mt-1 text-sm text-salvia', `${ciudad} · ${NOMBRE_CATEGORIA[p.categoria] || ''}`);
+    const ciudad = (p.ubicacion || '').split(',')[0].trim();
+    const textoSub = [ciudad, NOMBRE_CATEGORIA[p.categoria]].filter(Boolean).join(' · ');
+    const sub = crear('p', 'mt-1 text-sm text-salvia', textoSub);
+    // Si hay más de una foto, lo avisamos en la tarjeta.
+    if (fotos.length > 1) {
+      marco.append(
+        crear(
+          'span',
+          'absolute right-3 top-3 bg-pino/80 px-2 py-1 text-xs tracking-wider text-fondo',
+          `${fotos.length} fotos`,
+        ),
+      );
+    }
 
     boton.append(marco, titulo, sub);
     li.append(boton);
@@ -197,7 +215,7 @@ function iniciarAnimaciones() {
 
 /* ----------------------------------------------------------------
    6. FILTROS DE PROYECTOS
-   Cada botón tiene data-filtro="residencial|parque|espacio-verde|todos".
+   Cada botón tiene data-filtro="residencial|parque|espacio-verde|ambientacion|todos".
    Cada proyecto tiene data-category con su categoría.
    Se muestran solo los que coinciden.
    ---------------------------------------------------------------- */
@@ -229,10 +247,12 @@ function iniciarFiltros() {
 }
 
 /* ----------------------------------------------------------------
-   7. MODAL DE PROYECTO
+   7. MODAL DE PROYECTO (con galería de fotos)
    Al tocar una tarjeta, se copian sus datos al <dialog> y se abre.
-   Se cierra con la X, con Escape (lo hace el navegador) o tocando
-   fuera de la ventana.
+   Si el proyecto tiene varias fotos, aparecen las flechas ‹ › y el
+   contador "1 / 4". También se puede pasar de foto con las flechas
+   del teclado. Se cierra con la X, con Escape (lo hace el
+   navegador) o tocando fuera de la ventana.
    ---------------------------------------------------------------- */
 function iniciarModal() {
   const modal = document.getElementById('modal-proyecto');
@@ -246,6 +266,29 @@ function iniciarModal() {
     superficie: document.getElementById('modal-superficie'),
     concepto: document.getElementById('modal-concepto'),
   };
+  const btnAnterior = document.getElementById('modal-anterior');
+  const btnSiguiente = document.getElementById('modal-siguiente');
+  const contador = document.getElementById('modal-contador');
+
+  // Estado de la galería abierta.
+  let fotos = [];
+  let actual = 0;
+  let textoAlt = '';
+
+  const mostrarFoto = (indice) => {
+    if (!fotos.length) return;
+    actual = (indice + fotos.length) % fotos.length; // da la vuelta al llegar al final
+    campos.imagen.src = fotos[actual];
+    campos.imagen.alt = fotos.length > 1 ? `${textoAlt} (foto ${actual + 1} de ${fotos.length})` : textoAlt;
+    if (contador) contador.textContent = `${actual + 1} / ${fotos.length}`;
+  };
+
+  // Escribe un dato de la ficha; si está vacío, oculta su renglón.
+  const ponerDato = (campo, valor) => {
+    if (!campo) return;
+    campo.textContent = valor;
+    campo.parentElement?.classList.toggle('hidden', !valor);
+  };
 
   document.querySelectorAll('.proyecto').forEach((proyecto) => {
     const boton = proyecto.querySelector('button');
@@ -253,20 +296,35 @@ function iniciarModal() {
     const titulo = proyecto.querySelector('.proyecto-titulo');
 
     boton?.addEventListener('click', () => {
-      // Imagen más grande para el modal (si es de Unsplash, pedimos 1800px).
-      campos.imagen.src = img.src.replace(/([?&])w=\d+/, '$1w=1800');
-      campos.imagen.alt = img.alt;
+      fotos = FOTOS_DE_TARJETA.get(proyecto) || [img.src];
+      textoAlt = img.alt;
+      const varias = fotos.length > 1;
+      [btnAnterior, btnSiguiente, contador].forEach((el) => el?.classList.toggle('hidden', !varias));
+      mostrarFoto(0);
 
       // textContent = siempre texto plano (seguro).
       campos.titulo.textContent = titulo?.textContent.trim() ?? '';
-      campos.ubicacion.textContent = proyecto.dataset.ubicacion ?? '—';
-      campos.anio.textContent = proyecto.dataset.anio ?? '—';
-      campos.superficie.textContent = proyecto.dataset.superficie ?? '—';
+      ponerDato(campos.ubicacion, proyecto.dataset.ubicacion);
+      ponerDato(campos.anio, proyecto.dataset.anio);
+      ponerDato(campos.superficie, proyecto.dataset.superficie);
       campos.concepto.textContent = proyecto.dataset.concepto ?? '';
+      // Si no quedó ningún dato, ocultamos también la línea de la ficha.
+      const lista = campos.ubicacion?.closest('dl');
+      lista?.classList.toggle('hidden', !lista.querySelector('div:not(.hidden)'));
 
       modal.showModal();
       document.body.classList.add('overflow-hidden'); // evita que se mueva el fondo
     });
+  });
+
+  btnAnterior?.addEventListener('click', () => mostrarFoto(actual - 1));
+  btnSiguiente?.addEventListener('click', () => mostrarFoto(actual + 1));
+
+  // Flechas del teclado para pasar de foto.
+  modal.addEventListener('keydown', (e) => {
+    if (fotos.length < 2) return;
+    if (e.key === 'ArrowLeft') mostrarFoto(actual - 1);
+    if (e.key === 'ArrowRight') mostrarFoto(actual + 1);
   });
 
   const cerrar = () => modal.close();

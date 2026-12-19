@@ -78,6 +78,8 @@ La navbar es transparente sobre la portada o el encabezado verde y se vuelve só
 | `assets/img/logo-sitio.png` | Menú, pie y página 404 | `logo-web.png` (7 MB → 256 px, ~100 KB) |
 | `favicon.ico`, `assets/img/favicon-32.png` | Ícono de la pestaña (monograma ST) | `logo-web.png` |
 | `assets/img/apple-touch-icon.png` | Ícono al guardar la web en el celular | `logo-web.png` |
+| `assets/img/sobre-mi.webp` | Foto de la página Sobre mí | `Sobre_mi.jpeg` (1100 px, ~140 KB) |
+| `assets/img/proyectos/*.webp` | Fotos de los proyectos (portada y galería) | `diseño1..25.jpeg` (1600 px, 110–530 KB c/u) |
 
 Los originales pesados se quedan en la carpeta como respaldo pero **no se publican**: `npm run build` solo copia a `public/` las imágenes que alguna página o script menciona.
 
@@ -107,9 +109,10 @@ Editá directamente `index.html`. Los comentarios `<!-- ... -->` indican qué es
 Los proyectos **no están escritos en el HTML**: están todos en `assets/js/proyectos-datos.js`, y las páginas los arman solas.
 1. Abrí `assets/js/proyectos-datos.js` (con el Bloc de notas o VS Code).
 2. Copiá un bloque `{ ... },` completo y pegalo arriba de todo de la lista.
-3. Cambiá los textos: `titulo`, `categoria` (`residencial`, `parque` o `espacio-verde`), `ubicacion`, `anio`, `superficie`, `concepto`, `imagen`, `alt`.
-4. `destacado: true` hace que aparezca en el Inicio (se muestran como máximo 3). Para cambiar los destacados, poné `true` en los que quieras y `false` en el resto.
-5. Guardá y recargá la página.
+3. Cambiá los textos: `titulo`, `categoria` (`residencial`, `parque`, `espacio-verde` o `ambientacion`), `ubicacion`, `anio`, `superficie`, `concepto`, `alt`. Si ubicación, año o superficie quedan vacíos (`''`), no se muestran.
+4. En `imagenes` poné las fotos del proyecto, una por renglón (ej. `'assets/img/proyectos/jardin-papiros-1.webp',`). La primera es la portada de la tarjeta; con más de una, el modal muestra flechas para pasar de foto (también con las flechas del teclado) y la tarjeta dice "N fotos".
+5. `destacado: true` hace que aparezca en el Inicio (se muestran como máximo 3). Para cambiar los destacados, poné `true` en los que quieras y `false` en el resto.
+6. Guardá y recargá la página.
 
 ### Conectar el formulario (Web3Forms)
 1. Entrá a https://web3forms.com, escribí tu correo en "Create your Access Key" y confirmá.
@@ -163,7 +166,9 @@ Después de publicar, se puede verificar la seguridad en:
 
 ## 6. Checklist antes de publicar
 
-- [ ] Reemplazar las fotos de Unsplash de proyectos y de "Sobre mí" por fotos propias en `.webp` y quitar `https://images.unsplash.com` de la CSP (en `index.html`, `_headers`, `vercel.json`, `.htaccess`).
+- [x] Fotos propias en proyectos y en "Sobre mí"; Unsplash quitado de la CSP.
+- [ ] Completar títulos, ubicación, año y superficie de cada proyecto (hoy son provisorios) en `proyectos-datos.js`.
+- [ ] Escribir el texto definitivo de "Sobre mí".
 - [ ] Pedir la Access Key en [Web3Forms](https://web3forms.com) y reemplazar `TU_ACCESS_KEY_WEB3FORMS` en `index.html` (ver sección 4, "Conectar el formulario").
 - [x] WhatsApp de Aylén cargado: 2954-269778 (`wa.me/5492954269778`).
 - [x] Email (Ay.len.sosa3130@gmail.com), teléfono e Instagram cargados en Contacto y en el pie.
@@ -212,6 +217,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 1.9 | Fotos reales: 25 fotos agrupadas en 16 proyectos (`assets/img/proyectos/`), con galería en el modal (flechas, contador y teclado). Nueva categoría y filtro "Ambientación". Foto propia en Sobre mí. Se quitó Unsplash de la CSP: la web solo carga imágenes propias. |
 | 19/12/2026 | 1.8 | Pie más compacto: una fila con descripción, logo + Instagram al centro y contacto; derechos centrados. Se quitó WhatsApp del pie (ya está el botón flotante). |
 | 19/12/2026 | 1.7 | Pie de página nuevo: logo centrado, Instagram y WhatsApp, descripción con el nombre de Aylén Sosa Cañas y datos de contacto. Datos reales de contacto (email, WhatsApp 2954-269778, Instagram @sangredemitierra.lp) en el pie, la sección Contacto y el botón flotante. |
 | 19/12/2026 | 1.6 | Portada: sombra del texto más marcada, foto un poco más oscura y se quitó el botón "Ver Proyectos" (ya hay otros enlaces a proyectos). |

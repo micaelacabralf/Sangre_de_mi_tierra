@@ -33,16 +33,14 @@
       se inyecte código malicioso (ataques XSS).
         - script-src 'self'   → solo nuestros propios archivos .js (nada inline)
         - style-src 'self'    → solo nuestro styles.css (nada de style="...")
-        - img-src             → imágenes propias + Unsplash (fotos de muestra)
         - connect-src/form-action → solo se pueden enviar datos a Web3Forms
-      IMPORTANTE: cuando reemplaces las fotos de Unsplash por fotos propias
-      en assets/img/, podés borrar https://images.unsplash.com de img-src.
+        - img-src             → solo imágenes propias (todas están en assets/img/)
       La misma política está también en los archivos de cabeceras del
       servidor (_headers, .htaccess, vercel.json), que es lo ideal.
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
     />
     <!-- SEGURIDAD – No enviar la dirección completa de nuestra página a otros sitios. -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -198,18 +196,20 @@
            SOBRE MÍ
            Dos columnas en escritorio: foto a la izquierda, texto a la
            derecha. Fondo arena suave (bg-arena/25).
-           TODO: reemplazar la foto por una tuya o de un trabajo propio.
+           Foto: assets/img/sobre-mi.webp (Aylén en un trabajo propio).
+           TEXTO PROVISORIO: los párrafos de la columna derecha se
+           reemplazan por el texto definitivo de "quiénes somos".
            ============================================================ -->
       <section id="sobre-mi" class="bg-arena/25 py-24 md:py-32">
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
-          <div class="revelar aspect-[4/5] overflow-hidden">
+          <div class="revelar aspect-[3/4] overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=75"
-              alt="Manos trabajando la tierra junto a plantas jóvenes"
+              src="assets/img/sobre-mi.webp"
+              alt="Aylén Sosa Cañas acomodando plantas en un macetero bajo una escalera de madera"
               class="h-full w-full object-cover"
               loading="lazy"
-              width="1200"
-              height="1500"
+              width="1100"
+              height="1467"
             />
           </div>
           <div class="revelar">

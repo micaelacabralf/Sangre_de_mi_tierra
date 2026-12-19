@@ -34,16 +34,14 @@
       se inyecte código malicioso (ataques XSS).
         - script-src 'self'   → solo nuestros propios archivos .js (nada inline)
         - style-src 'self'    → solo nuestro styles.css (nada de style="...")
-        - img-src             → imágenes propias + Unsplash (fotos de muestra)
         - connect-src/form-action → solo se pueden enviar datos a Web3Forms
-      IMPORTANTE: cuando reemplaces las fotos de Unsplash por fotos propias
-      en assets/img/, podés borrar https://images.unsplash.com de img-src.
+        - img-src             → solo imágenes propias (todas están en assets/img/)
       La misma política está también en los archivos de cabeceras del
       servidor (_headers, .htaccess, vercel.json), que es lo ideal.
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
     />
     <!-- SEGURIDAD – No enviar la dirección completa de nuestra página a otros sitios. -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -220,6 +218,7 @@
           </button>
           <button type="button" class="filtro" data-filtro="parque" aria-pressed="false">Parques</button>
           <button type="button" class="filtro" data-filtro="espacio-verde" aria-pressed="false">Espacios Verdes</button>
+          <button type="button" class="filtro" data-filtro="ambientacion" aria-pressed="false">Ambientación</button>
         </div>
 
         <ul
@@ -360,8 +359,38 @@
       aria-labelledby="modal-titulo"
     >
       <div class="grid grid-cols-1 md:grid-cols-5">
-        <div class="aspect-[4/3] bg-arena/40 md:col-span-3 md:aspect-auto">
-          <img id="modal-imagen" src="data:," alt="" class="h-full w-full object-cover" />
+        <div class="relative aspect-[4/3] bg-arena/40 md:col-span-3 md:aspect-auto md:min-h-[28rem]">
+          <img id="modal-imagen" src="data:," alt="" class="absolute inset-0 h-full w-full object-cover" />
+          <!-- Galería: flechas y contador. main.js las muestra solo si el proyecto tiene más de una foto. -->
+          <button id="modal-anterior" type="button" class="flecha-galeria left-3 hidden" aria-label="Foto anterior">
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button id="modal-siguiente" type="button" class="flecha-galeria right-3 hidden" aria-label="Foto siguiente">
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <span
+            id="modal-contador"
+            class="absolute bottom-3 left-1/2 hidden -translate-x-1/2 bg-pino/80 px-3 py-1 text-xs tracking-wider text-fondo"
+            aria-live="polite"
+          ></span>
         </div>
         <div class="relative p-8 md:col-span-2 md:p-10">
           <button

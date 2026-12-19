@@ -194,4 +194,9 @@
     background: rgb(32 64 55 / 0.75);
     backdrop-filter: blur(4px);
   }
+
+  /* Flechas ‹ › de la galería de fotos dentro del modal */
+  .flecha-galeria {
+    @apply absolute top-1/2 -translate-y-1/2 rounded-full bg-fondo/85 p-2 text-pino shadow transition-colors hover:bg-fondo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fondo;
+  }
 }
