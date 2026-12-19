@@ -6,9 +6,8 @@
   ================================================================
    Páginas del sitio:
      index.html      → Inicio (portada + 3 proyectos destacados + contacto)
+     sobre-mi.html   → Sobre mí
      proyectos.html  → Todos los proyectos, con filtros
-     servicios.html  → Servicios
-     estudio.html    → El Estudio (nosotros)
 
    Estructura de ESTA página:
      1. Navbar
@@ -105,7 +104,7 @@
          - El enlace de la página actual lleva la clase "activo" y
            aria-current="page" (subrayado fijo).
          - Este bloque se repite igual en todas las páginas: si cambiás
-           el menú, cambialo en index, proyectos, servicios y estudio.
+           el menú, cambialo en index, sobre-mi y proyectos.
          ============================================================ -->
     <header
       id="navbar"
@@ -114,7 +113,7 @@
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Menú principal">
         <!-- Logo circular + nombre del estudio -->
         <a href="index.html" class="flex items-center gap-3">
-          <img src="assets/img/logo-web.png" alt="" width="64" height="64" class="h-14 w-14 md:h-16 md:w-16" />
+          <img src="assets/img/logo-sitio.png" alt="" width="64" height="64" class="h-14 w-14 md:h-16 md:w-16" />
           <span class="leading-tight">
             <span class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
               >Sangre de mi tierra</span
@@ -128,9 +127,8 @@
         <!-- Enlaces de escritorio (se ocultan en celular: hidden md:flex) -->
         <ul class="hidden items-center gap-8 text-fondo group-[.solida]:text-pino md:flex">
           <li><a class="nav-link activo" href="index.html" aria-current="page">Inicio</a></li>
-          <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
-          <li><a class="nav-link" href="servicios.html">Servicios</a></li>
-          <li><a class="nav-link" href="estudio.html">Estudio</a></li>
+          
+         
           <li><a class="nav-link" href="index.html#contacto">Contacto</a></li>
         </ul>
 
@@ -154,9 +152,8 @@
       <div id="menu-movil" class="hidden border-t border-arena/60 bg-fondo md:hidden">
         <ul class="flex flex-col px-5 py-4 text-lg text-pino">
           <li><a class="block py-3 text-tierra" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="block py-3" href="sobre-mi.html">Sobre mí</a></li>
           <li><a class="block py-3" href="proyectos.html">Proyectos</a></li>
-          <li><a class="block py-3" href="servicios.html">Servicios</a></li>
-          <li><a class="block py-3" href="estudio.html">Estudio</a></li>
           <li><a class="block py-3" href="index.html#contacto">Contacto</a></li>
         </ul>
       </div>
@@ -171,16 +168,16 @@
            - La foto es un <img> con object-cover (no un fondo CSS)
              para que la CSP no necesite permitir estilos inline.
            - Encima va una capa oscura (overlay) para que el texto se lea.
-           - Para cambiar la foto: reemplazá assets/img/hero_portada.webp
+           - Para cambiar la foto: reemplazá assets/img/banner.webp
              (o cambiá el src de abajo).
            ============================================================ -->
       <section id="inicio" class="relative flex min-h-screen items-center justify-center overflow-hidden bg-pino">
         <img
-          src="assets/img/hero_portada.webp"
-          alt="Cantero con plantas y flores junto a un césped recién sembrado"
+          src="assets/img/banner.webp"
+          alt="Cantero con piedra natural, plantas y césped junto a una pileta"
           class="absolute inset-0 h-full w-full object-cover"
-          width="1600"
-          height="828"
+          width="1920"
+          height="1080"
           fetchpriority="high"
         />
         <!-- Overlay oscuro sutil (verde pino con transparencia) -->
@@ -350,7 +347,7 @@
       <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-16 md:grid-cols-3 md:px-8">
         <div>
           <div class="flex items-center gap-3">
-            <img src="assets/img/logo-web.png" alt="" width="48" height="48" class="h-12 w-12" />
+            <img src="assets/img/logo-sitio.png" alt="" width="48" height="48" class="h-12 w-12" />
             <span class="font-serif text-2xl">Sangre de mi tierra</span>
           </div>
           <p class="mt-4 max-w-xs text-arena">Diseño de parques y jardines que conectan con la naturaleza.</p>
@@ -360,9 +357,8 @@
           <h2 class="mb-4 text-xs uppercase tracking-[0.3em] text-arena">Navegación</h2>
           <ul class="space-y-2">
             <li><a href="index.html" class="hover:text-arena">Inicio</a></li>
+            <li><a href="sobre-mi.html" class="hover:text-arena">Sobre mí</a></li>
             <li><a href="proyectos.html" class="hover:text-arena">Proyectos</a></li>
-            <li><a href="servicios.html" class="hover:text-arena">Servicios</a></li>
-            <li><a href="estudio.html" class="hover:text-arena">Estudio</a></li>
             <li><a href="index.html#contacto" class="hover:text-arena">Contacto</a></li>
           </ul>
         </nav>

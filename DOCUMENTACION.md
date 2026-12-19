@@ -10,11 +10,11 @@ Actualizalo cada vez que hagas un cambio importante (ver "Registro de cambios" a
 
 | Tema | Detalle |
 |---|---|
-| Tipo de sitio | Sitio de 4 páginas (Inicio, Proyectos, Servicios, Estudio), sin tienda ni precios |
+| Tipo de sitio | Sitio de 3 páginas (Inicio, Sobre mí, Proyectos) + Contacto al final del Inicio, sin tienda ni precios |
 | Tecnologías | HTML5 semántico, Tailwind CSS 3 (compilado), JavaScript puro |
 | Tipografías | Cormorant Garamond (títulos) y Plus Jakarta Sans (textos), alojadas en el propio sitio |
 | Formulario | Web3Forms (falta poner la Access Key) |
-| Estado | Versión 1.1 – sitio en páginas separadas, foto de portada propia, proyectos de muestra |
+| Estado | Versión 1.4 – 3 páginas, portada y logo propios, proyectos de muestra |
 
 ---
 
@@ -23,9 +23,8 @@ Actualizalo cada vez que hagas un cambio importante (ver "Registro de cambios" a
 ```
 Pagina Sangre de mi tierra/
 ├── index.html              ← Inicio: portada + 3 proyectos destacados + contacto
+├── sobre-mi.html           ← sobre mí
 ├── proyectos.html          ← todos los proyectos, con filtros
-├── servicios.html          ← servicios
-├── estudio.html            ← el estudio (nosotros)
 ├── 404.html                ← página de "no encontrado"
 ├── DOCUMENTACION.md        ← este archivo
 ├── prompt_implementaci_n_web_sangre_de_mi_tierra.md  ← brief original
@@ -37,7 +36,7 @@ Pagina Sangre de mi tierra/
 │   ├── js/main.js          ← interactividad
 │   ├── js/proyectos-datos.js ← LISTA DE PROYECTOS (se edita para sumar proyectos)
 │   ├── fonts/              ← tipografías .woff2
-│   └── img/                ← fotos, logo (logo.png original, logo-web.png el que usa la web) y favicons
+│   └── img/                ← fotos y logos (ver más abajo cuáles usa la web)
 │
 ├── tailwind.config.js      ← colores y fuentes de la marca
 ├── package.json            ← comandos (npm run build: compila CSS y arma public/)
@@ -58,17 +57,29 @@ Pagina Sangre de mi tierra/
 
 Cada archivo tiene al principio un comentario con su estructura, y cada sección tiene su propio comentario.
 
+**Menú:** Inicio · Sobre mí · Proyectos · Contacto
+
 | Página | Contenido |
 |---|---|
-| `index.html` (Inicio) | Portada con foto (`hero_portada.webp`) y botón "Ver Proyectos" → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final, dividido en datos de contacto y formulario |
+| `index.html` (Inicio) | Portada con la foto `banner.webp` y botón "Ver Proyectos" → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final (datos de contacto + formulario) |
+| `sobre-mi.html` | Encabezado, foto + texto en primera persona sobre la filosofía de trabajo y botón a contacto |
 | `proyectos.html` | Encabezado, **todos** los proyectos con filtros (Todos, Jardines Residenciales, Parques, Espacios Verdes), ficha en ventana emergente y llamado a contactar |
-| `servicios.html` | Encabezado, los 4 servicios con íconos y llamado a contactar |
-| `estudio.html` | Encabezado, foto + filosofía del estudio y botón a contacto |
 
-En todas las páginas se repiten igual: la **navbar**, el **footer** y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en los 4 archivos.
+En todas las páginas se repiten igual: la **navbar**, el **footer** y el **botón de WhatsApp**. Si cambiás algo en ellos (por ejemplo un enlace del menú), hay que cambiarlo en `index.html`, `sobre-mi.html` y `proyectos.html`.
 
 El menú "Contacto" lleva a `index.html#contacto` (el final del Inicio).
 La navbar es transparente sobre la portada o el encabezado verde y se vuelve sólida al bajar. El enlace de la página actual queda subrayado.
+
+### Imágenes que usa la web
+
+| Archivo | Dónde | Original |
+|---|---|---|
+| `assets/img/banner.webp` | Portada del Inicio | `banner.jpeg` (4 MB → optimizada a ~470 KB) |
+| `assets/img/logo-sitio.png` | Menú, pie y página 404 | `logo-web.png` (7 MB → 256 px, ~100 KB) |
+| `favicon.ico`, `assets/img/favicon-32.png` | Ícono de la pestaña (monograma ST) | `logo-web.png` |
+| `assets/img/apple-touch-icon.png` | Ícono al guardar la web en el celular | `logo-web.png` |
+
+Los originales pesados se quedan en la carpeta como respaldo pero **no se publican**: `npm run build` solo copia a `public/` las imágenes que alguna página o script menciona.
 
 ### Paleta de colores (en `tailwind.config.js`)
 
@@ -128,7 +139,7 @@ La página es **estática** (no tiene base de datos ni login), lo que ya elimina
 
 | Medida | Dónde | Para qué sirve |
 |---|---|---|
-| Content-Security-Policy (CSP) | las 4 páginas + archivos de cabeceras | Solo permite cargar scripts y estilos propios, y enviar el formulario solo a `api.web3forms.com`. Bloquea inyección de código (XSS). |
+| Content-Security-Policy (CSP) | todas las páginas + archivos de cabeceras | Solo permite cargar scripts y estilos propios, y enviar el formulario solo a `api.web3forms.com`. Bloquea inyección de código (XSS). |
 | Sin JavaScript ni estilos "inline" | todo el sitio | Permite una CSP estricta, sin `unsafe-inline`. |
 | Tailwind compilado (no por CDN) | `assets/css/styles.css` | El CDN de Tailwind ejecuta código en el navegador y obliga a relajar la CSP. |
 | Fuentes alojadas localmente | `assets/fonts/` | No se envían datos de las visitas a Google; CSP más cerrada. |
@@ -152,12 +163,12 @@ Después de publicar, se puede verificar la seguridad en:
 
 ## 6. Checklist antes de publicar
 
-- [ ] Reemplazar las fotos de Unsplash de proyectos y estudio por fotos propias en `.webp` y quitar `https://images.unsplash.com` de la CSP (en `index.html`, `_headers`, `vercel.json`, `.htaccess`).
+- [ ] Reemplazar las fotos de Unsplash de proyectos y de "Sobre mí" por fotos propias en `.webp` y quitar `https://images.unsplash.com` de la CSP (en `index.html`, `_headers`, `vercel.json`, `.htaccess`).
 - [ ] Pedir la Access Key en [Web3Forms](https://web3forms.com) y reemplazar `TU_ACCESS_KEY_WEB3FORMS` en `index.html` (ver sección 4, "Conectar el formulario").
 - [ ] Reemplazar el número de WhatsApp `5490000000000` (formato: 549 + código de área + número, sin espacios).
 - [ ] Poner email y datos de contacto reales en la sección Contacto.
 - [ ] Poner los enlaces reales de Instagram / Facebook / Pinterest (o borrar los que no se usen).
-- [ ] Reemplazar `www.sangredemitierra.com` por el dominio real (las 4 páginas `.html`, `robots.txt`, `sitemap.xml`).
+- [ ] Reemplazar `www.sangredemitierra.com` por el dominio real (las páginas `.html`, `robots.txt`, `sitemap.xml`).
 - [ ] Subir una imagen `assets/img/og-imagen.jpg` (1200×630) para la vista previa al compartir.
 - [x] Logo definitivo colocado (`assets/img/logo-web.png`, generado desde `logo.png`) y favicon creado.
 - [ ] Revisar textos de proyectos (los actuales son de ejemplo).
@@ -201,6 +212,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 1.4 | Se quitó la página Servicios y sus enlaces. Menú nuevo: Inicio, Sobre mí, Proyectos, Contacto. `estudio.html` pasa a `sobre-mi.html` (texto en primera persona). Portada con la foto `banner`. Logo en alta calidad (`logo-sitio.png`) y favicons regenerados. `npm run build` publica solo las páginas de la lista y las imágenes que se usan. |
 | 17/12/2026 | 1.3 | Arreglo para Vercel: `npm run build` ahora arma la carpeta `public/` (script `scripts/preparar-public.js`) y `vercel.json` indica comando y carpeta de salida. |
 | 17/12/2026 | 1.2 | Logo definitivo (`assets/img/logo-web.png`, recortado en círculo con fondo transparente desde `logo.png`). Favicon nuevo con el monograma ST: `favicon.ico` (raíz), `assets/img/favicon-32.png` y `assets/img/apple-touch-icon.png` (ícono para celulares). |
 | 17/12/2026 | 1.1 | Sitio dividido en páginas (Inicio, Proyectos, Servicios, Estudio). Formulario pasado de Formspree a Web3Forms. Inicio con 3 proyectos destacados y contacto al final, en dos bloques. Proyectos centralizados en `proyectos-datos.js`. Foto de portada propia (`hero_portada.webp`). |
