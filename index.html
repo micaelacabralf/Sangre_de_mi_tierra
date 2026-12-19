@@ -73,8 +73,20 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
     <!-- Precarga de fuentes principales para que el texto aparezca rápido -->
-    <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/cormorant-garamond-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <!-- Hoja de estilos compilada por Tailwind (no editar a mano) -->
     <link rel="stylesheet" href="assets/css/styles.css" />
@@ -91,8 +103,9 @@
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-pino focus:px-4 focus:py-2 focus:text-fondo"
-      >Saltar al contenido</a
     >
+      Saltar al contenido
+    </a>
 
     <!-- ============================================================
          2. NAVBAR (barra de navegación)
@@ -115,20 +128,22 @@
         <a href="index.html" class="flex items-center gap-3">
           <img src="assets/img/logo-sitio.png" alt="" width="64" height="64" class="h-14 w-14 md:h-16 md:w-16" />
           <span class="leading-tight">
-            <span class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
-              >Sangre de mi tierra</span
+            <span
+              class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
             >
-            <span class="block text-xs text-fondo/80 transition-colors duration-500 group-[.solida]:text-salvia"
-              >Diseño de parques y jardines</span
-            >
+              Sangre de mi tierra
+            </span>
+            <span class="block text-xs text-fondo/80 transition-colors duration-500 group-[.solida]:text-salvia">
+              Diseño de parques y jardines
+            </span>
           </span>
         </a>
 
         <!-- Enlaces de escritorio (se ocultan en celular: hidden md:flex) -->
         <ul class="hidden items-center gap-8 text-fondo group-[.solida]:text-pino md:flex">
           <li><a class="nav-link activo" href="index.html" aria-current="page">Inicio</a></li>
-          
-         
+          <li><a class="nav-link" href="sobre-mi.html">Sobre mí</a></li>
+          <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
           <li><a class="nav-link" href="index.html#contacto">Contacto</a></li>
         </ul>
 
@@ -142,7 +157,14 @@
           aria-expanded="false"
           aria-label="Abrir menú"
         >
-          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <svg
+            class="h-7 w-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
             <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -160,14 +182,14 @@
     </header>
 
     <main id="contenido">
-
-    <main id="contenido">
       <!-- ============================================================
            HERO (portada)
            - Ocupa toda la pantalla (min-h-screen).
            - La foto es un <img> con object-cover (no un fondo CSS)
              para que la CSP no necesite permitir estilos inline.
            - Encima va una capa oscura (overlay) para que el texto se lea.
+           - El título y el subtítulo llevan la clase "sombra-texto" (sombra
+             suave definida en src/input.css) para resaltar sobre la foto.
            - Para cambiar la foto: reemplazá assets/img/banner.webp
              (o cambiá el src de abajo).
            ============================================================ -->
@@ -181,19 +203,31 @@
           fetchpriority="high"
         />
         <!-- Overlay oscuro sutil (verde pino con transparencia) -->
-        <div class="absolute inset-0 bg-gradient-to-b from-pino/60 via-pino/40 to-pino/60" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-pino/70 via-pino/55 to-pino/70" aria-hidden="true"></div>
 
         <div class="relative z-10 px-5 text-center text-fondo">
-          <h1 class="revelar font-serif text-5xl font-medium tracking-wide sm:text-6xl lg:text-8xl">SANGRE DE MI TIERRA</h1>
-          <p class="revelar mx-auto mt-6 max-w-2xl text-lg font-light sm:text-2xl">
+          <h1 class="sombra-texto revelar font-serif text-5xl font-medium tracking-wide sm:text-6xl lg:text-8xl">
+            SANGRE DE MI TIERRA
+          </h1>
+          <p class="sombra-texto revelar mx-auto mt-6 max-w-2xl text-lg font-light sm:text-2xl">
             Diseño de parques y jardines que conectan con la naturaleza
           </p>
-          <a href="#proyectos" class="btn-primario revelar mt-10">Ver Proyectos</a>
         </div>
 
         <!-- Indicador "bajar" (decorativo) -->
-        <a href="#proyectos" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-fondo/80" aria-label="Ir a proyectos">
-          <svg class="h-6 w-6 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <a
+          href="#proyectos"
+          class="absolute bottom-8 left-1/2 -translate-x-1/2 text-fondo/80"
+          aria-label="Ir a proyectos"
+        >
+          <svg
+            class="h-6 w-6 animate-bounce"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
           </svg>
         </a>
@@ -217,8 +251,14 @@
           <a href="proyectos.html" class="nav-link self-start text-tierra md:self-auto">Ver todos los proyectos →</a>
         </div>
 
-        <ul id="grilla-proyectos" data-mostrar="destacados" class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"></ul>
-        <noscript><p class="text-center text-salvia">Activá JavaScript en tu navegador para ver los proyectos.</p></noscript>
+        <ul
+          id="grilla-proyectos"
+          data-mostrar="destacados"
+          class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+        ></ul>
+        <noscript>
+          <p class="text-center text-salvia">Activá JavaScript en tu navegador para ver los proyectos.</p>
+        </noscript>
 
         <div class="revelar mt-16 text-center">
           <a href="proyectos.html" class="btn-primario">Ver todos los proyectos</a>
@@ -252,7 +292,8 @@
             <span class="etiqueta">Contacto</span>
             <h2 class="titulo-seccion">Contanos sobre tu espacio</h2>
             <p class="mt-6 text-lg leading-relaxed text-salvia">
-              Escribinos con una idea general del lugar y lo que imaginás. Te respondemos en un plazo de 48 horas hábiles.
+              Escribinos con una idea general del lugar y lo que imaginás. Te respondemos en un plazo de 48 horas
+              hábiles.
             </p>
             <!-- Bloque de datos de contacto. TODO: completar con los datos reales -->
             <dl class="mt-10 space-y-6 border-t border-arena pt-8">
@@ -289,17 +330,42 @@
             <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div>
                 <label for="nombre" class="text-xs uppercase tracking-[0.2em] text-salvia">Nombre *</label>
-                <input id="nombre" name="nombre" type="text" class="campo" autocomplete="name" required minlength="2" maxlength="80" />
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  class="campo"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                />
                 <p class="error mt-2 hidden text-sm text-red-700" aria-live="polite"></p>
               </div>
               <div>
                 <label for="email" class="text-xs uppercase tracking-[0.2em] text-salvia">Email *</label>
-                <input id="email" name="email" type="email" class="campo" autocomplete="email" required maxlength="120" />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  class="campo"
+                  autocomplete="email"
+                  required
+                  maxlength="120"
+                />
                 <p class="error mt-2 hidden text-sm text-red-700" aria-live="polite"></p>
               </div>
               <div>
                 <label for="telefono" class="text-xs uppercase tracking-[0.2em] text-salvia">Teléfono</label>
-                <input id="telefono" name="telefono" type="tel" class="campo" autocomplete="tel" maxlength="25" pattern="[0-9+()\s-]{6,25}" />
+                <input
+                  id="telefono"
+                  name="telefono"
+                  type="tel"
+                  class="campo"
+                  autocomplete="tel"
+                  maxlength="25"
+                  pattern="[0-9+()\s-]{6,25}"
+                />
                 <p class="error mt-2 hidden text-sm text-red-700" aria-live="polite"></p>
               </div>
               <div>
@@ -316,7 +382,15 @@
 
             <div>
               <label for="mensaje" class="text-xs uppercase tracking-[0.2em] text-salvia">Mensaje *</label>
-              <textarea id="mensaje" name="mensaje" rows="5" class="campo resize-none" required minlength="10" maxlength="2000"></textarea>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="5"
+                class="campo resize-none"
+                required
+                minlength="10"
+                maxlength="2000"
+              ></textarea>
               <p class="error mt-2 hidden text-sm text-red-700" aria-live="polite"></p>
             </div>
 
@@ -367,8 +441,21 @@
           <h2 class="mb-4 text-xs uppercase tracking-[0.3em] text-arena">Seguinos</h2>
           <ul class="flex gap-5">
             <li>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
@@ -376,15 +463,41 @@
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z" stroke-linejoin="round" />
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.pinterest.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Pinterest"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <circle cx="12" cy="12" r="9" />
                   <path d="M11 9.5c2-1.5 5-.5 5 2s-2 4-3.5 3.5M12 11l-2.5 9" stroke-linecap="round" />
                 </svg>
@@ -395,7 +508,9 @@
       </div>
       <div class="border-t border-fondo/15">
         <p class="mx-auto max-w-7xl px-5 py-6 text-sm text-arena md:px-8">
-          © <span id="anio-actual">2026</span> Sangre de mi tierra. Todos los derechos reservados.
+          ©
+          <span id="anio-actual">2026</span>
+          Sangre de mi tierra. Todos los derechos reservados.
         </p>
       </div>
     </footer>
@@ -427,23 +542,48 @@
          tarjeta clickeada (usando textContent, que es seguro: nunca
          interpreta HTML).
          ============================================================ -->
-    <dialog id="modal-proyecto" class="modal-proyecto m-auto w-[min(64rem,92vw)] max-h-[90vh] overflow-y-auto bg-fondo p-0 text-pino" aria-labelledby="modal-titulo">
+    <dialog
+      id="modal-proyecto"
+      class="modal-proyecto m-auto w-[min(64rem,92vw)] max-h-[90vh] overflow-y-auto bg-fondo p-0 text-pino"
+      aria-labelledby="modal-titulo"
+    >
       <div class="grid grid-cols-1 md:grid-cols-5">
         <div class="aspect-[4/3] bg-arena/40 md:col-span-3 md:aspect-auto">
           <img id="modal-imagen" src="data:," alt="" class="h-full w-full object-cover" />
         </div>
         <div class="relative p-8 md:col-span-2 md:p-10">
-          <button id="modal-cerrar" type="button" class="absolute right-4 top-4 p-2 text-salvia hover:text-pino" aria-label="Cerrar">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <button
+            id="modal-cerrar"
+            type="button"
+            class="absolute right-4 top-4 p-2 text-salvia hover:text-pino"
+            aria-label="Cerrar"
+          >
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
               <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
           <span class="etiqueta">Ficha técnica</span>
           <h2 id="modal-titulo" class="font-serif text-3xl leading-tight md:text-4xl"></h2>
           <dl class="mt-8 space-y-4 border-t border-arena pt-6 text-sm">
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Ubicación</dt><dd id="modal-ubicacion" class="text-right"></dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Año</dt><dd id="modal-anio" class="text-right"></dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Superficie</dt><dd id="modal-superficie" class="text-right"></dd></div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Ubicación</dt>
+              <dd id="modal-ubicacion" class="text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Año</dt>
+              <dd id="modal-anio" class="text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Superficie</dt>
+              <dd id="modal-superficie" class="text-right"></dd>
+            </div>
           </dl>
           <h3 class="mt-8 text-xs uppercase tracking-[0.2em] text-salvia">Concepto</h3>
           <p id="modal-concepto" class="mt-3 leading-relaxed"></p>

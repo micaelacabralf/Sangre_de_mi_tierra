@@ -55,13 +55,13 @@ Pagina Sangre de mi tierra/
 
 ## 3. Páginas y secciones
 
-Cada archivo tiene al principio un comentario con su estructura, y cada sección tiene su propio comentario.
+Cada archivo tiene al principio un comentario con su estructura, y cada sección tiene su propio comentario. El código está formateado con [Prettier](https://prettier.io) (si usás VS Code, la extensión "Prettier" lo mantiene ordenado al guardar).
 
 **Menú:** Inicio · Sobre mí · Proyectos · Contacto
 
 | Página | Contenido |
 |---|---|
-| `index.html` (Inicio) | Portada con la foto `banner.webp` y botón "Ver Proyectos" → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final (datos de contacto + formulario) |
+| `index.html` (Inicio) | Portada con la foto `banner.webp` (título y subtítulo, sin botón) → **3 proyectos destacados** + botón "Ver todos" → **Contacto** al final (datos de contacto + formulario) |
 | `sobre-mi.html` | Encabezado, foto + texto en primera persona sobre la filosofía de trabajo y botón a contacto |
 | `proyectos.html` | Encabezado, **todos** los proyectos con filtros (Todos, Jardines Residenciales, Parques, Espacios Verdes), ficha en ventana emergente y llamado a contactar |
 
@@ -212,6 +212,8 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 1.6 | Portada: sombra del texto más marcada, foto un poco más oscura y se quitó el botón "Ver Proyectos" (ya hay otros enlaces a proyectos). |
+| 19/12/2026 | 1.5 | Sombra suave en el título y subtítulo de la portada (clase `sombra-texto` en `src/input.css`). Se corrigió una etiqueta `<main>` duplicada y se ordenó/indentó todo el HTML y JS con Prettier. Se borraron `servicios.html` y `estudio.html`. |
 | 19/12/2026 | 1.4 | Se quitó la página Servicios y sus enlaces. Menú nuevo: Inicio, Sobre mí, Proyectos, Contacto. `estudio.html` pasa a `sobre-mi.html` (texto en primera persona). Portada con la foto `banner`. Logo en alta calidad (`logo-sitio.png`) y favicons regenerados. `npm run build` publica solo las páginas de la lista y las imágenes que se usan. |
 | 17/12/2026 | 1.3 | Arreglo para Vercel: `npm run build` ahora arma la carpeta `public/` (script `scripts/preparar-public.js`) y `vercel.json` indica comando y carpeta de salida. |
 | 17/12/2026 | 1.2 | Logo definitivo (`assets/img/logo-web.png`, recortado en círculo con fondo transparente desde `logo.png`). Favicon nuevo con el monograma ST: `favicon.ico` (raíz), `assets/img/favicon-32.png` y `assets/img/apple-touch-icon.png` (ícono para celulares). |

@@ -179,6 +179,16 @@
     @apply translate-y-0 opacity-100;
   }
 
+  /* Sombra suave para textos sobre fotos (título y subtítulo del Hero).
+     Tres capas: una pegada al borde, una media y una difusa para el contraste.
+     Para hacerla más fuerte o más suave, cambiá los valores de opacidad (0.6 / 0.55 / 0.6). */
+  .sombra-texto {
+    text-shadow:
+      0 1px 2px rgb(0 0 0 / 0.6),
+      0 2px 8px rgb(0 0 0 / 0.55),
+      0 6px 28px rgb(0 0 0 / 0.6);
+  }
+
   /* Fondo oscuro detrás del modal de proyectos (<dialog>). */
   .modal-proyecto::backdrop {
     background: rgb(32 64 55 / 0.75);

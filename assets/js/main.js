@@ -141,9 +141,16 @@ function dibujarProyectos() {
     img.height = 900;
 
     // Capa "Ver ficha" que aparece con el hover
-    const capa = crear('div', 'absolute inset-0 flex items-end bg-pino/0 p-6 transition-colors duration-500 group-hover:bg-pino/40');
+    const capa = crear(
+      'div',
+      'absolute inset-0 flex items-end bg-pino/0 p-6 transition-colors duration-500 group-hover:bg-pino/40',
+    );
     capa.append(
-      crear('span', 'translate-y-2 text-sm uppercase tracking-[0.2em] text-fondo opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100', 'Ver ficha')
+      crear(
+        'span',
+        'translate-y-2 text-sm uppercase tracking-[0.2em] text-fondo opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100',
+        'Ver ficha',
+      ),
     );
     marco.append(img, capa);
 
@@ -182,7 +189,7 @@ function iniciarAnimaciones() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
   );
 
   elementos.forEach((el) => observador.observe(el));

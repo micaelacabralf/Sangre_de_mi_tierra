@@ -73,8 +73,20 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
     <!-- Precarga de fuentes principales para que el texto aparezca rápido -->
-    <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/cormorant-garamond-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <!-- Hoja de estilos compilada por Tailwind (no editar a mano) -->
     <link rel="stylesheet" href="assets/css/styles.css" />
@@ -91,8 +103,9 @@
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-pino focus:px-4 focus:py-2 focus:text-fondo"
-      >Saltar al contenido</a
     >
+      Saltar al contenido
+    </a>
 
     <!-- ============================================================
          2. NAVBAR (barra de navegación)
@@ -115,12 +128,14 @@
         <a href="index.html" class="flex items-center gap-3">
           <img src="assets/img/logo-sitio.png" alt="" width="64" height="64" class="h-14 w-14 md:h-16 md:w-16" />
           <span class="leading-tight">
-            <span class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
-              >Sangre de mi tierra</span
+            <span
+              class="block font-serif text-xl font-medium text-fondo transition-colors duration-500 group-[.solida]:text-pino md:text-2xl"
             >
-            <span class="block text-xs text-fondo/80 transition-colors duration-500 group-[.solida]:text-salvia"
-              >Diseño de parques y jardines</span
-            >
+              Sangre de mi tierra
+            </span>
+            <span class="block text-xs text-fondo/80 transition-colors duration-500 group-[.solida]:text-salvia">
+              Diseño de parques y jardines
+            </span>
           </span>
         </a>
 
@@ -142,7 +157,14 @@
           aria-expanded="false"
           aria-label="Abrir menú"
         >
-          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <svg
+            class="h-7 w-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
             <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -160,8 +182,6 @@
     </header>
 
     <main id="contenido">
-
-    <main id="contenido">
       <!-- ============================================================
            ENCABEZADO DE PÁGINA
            Franja verde pino arriba de todo. Sobre ella la navbar se ve
@@ -171,7 +191,9 @@
         <div class="mx-auto max-w-7xl px-5 md:px-8">
           <span class="revelar mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-arena">Portfolio</span>
           <h1 class="revelar font-serif text-5xl font-medium md:text-7xl">Proyectos</h1>
-          <p class="revelar mt-6 max-w-2xl text-lg text-fondo/80">Cada jardín cuenta la historia de su lugar. Estos son algunos de los espacios que diseñamos y construimos.</p>
+          <p class="revelar mt-6 max-w-2xl text-lg text-fondo/80">
+            Cada jardín cuenta la historia de su lugar. Estos son algunos de los espacios que diseñamos y construimos.
+          </p>
         </div>
       </section>
 
@@ -187,18 +209,32 @@
            ============================================================ -->
       <section id="proyectos" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <!-- Botones de filtro. aria-pressed indica cuál está activo. -->
-        <div class="revelar mb-12 flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Filtrar proyectos por categoría">
+        <div
+          class="revelar mb-12 flex flex-wrap gap-x-6 gap-y-3"
+          role="group"
+          aria-label="Filtrar proyectos por categoría"
+        >
           <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="filtro" data-filtro="residencial" aria-pressed="false">Jardines Residenciales</button>
+          <button type="button" class="filtro" data-filtro="residencial" aria-pressed="false">
+            Jardines Residenciales
+          </button>
           <button type="button" class="filtro" data-filtro="parque" aria-pressed="false">Parques</button>
           <button type="button" class="filtro" data-filtro="espacio-verde" aria-pressed="false">Espacios Verdes</button>
         </div>
 
-        <ul id="grilla-proyectos" data-mostrar="todos" class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"></ul>
-        <noscript><p class="text-center text-salvia">Activá JavaScript en tu navegador para ver los proyectos.</p></noscript>
+        <ul
+          id="grilla-proyectos"
+          data-mostrar="todos"
+          class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+        ></ul>
+        <noscript>
+          <p class="text-center text-salvia">Activá JavaScript en tu navegador para ver los proyectos.</p>
+        </noscript>
 
         <!-- Mensaje si un filtro queda sin resultados (lo muestra main.js) -->
-        <p id="sin-resultados" class="mt-10 hidden text-center text-salvia">Todavía no hay proyectos en esta categoría.</p>
+        <p id="sin-resultados" class="mt-10 hidden text-center text-salvia">
+          Todavía no hay proyectos en esta categoría.
+        </p>
       </section>
 
       <!-- ============================================================
@@ -245,8 +281,21 @@
           <h2 class="mb-4 text-xs uppercase tracking-[0.3em] text-arena">Seguinos</h2>
           <ul class="flex gap-5">
             <li>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
@@ -254,15 +303,41 @@
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z" stroke-linejoin="round" />
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="block hover:text-arena">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <a
+                href="https://www.pinterest.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Pinterest"
+                class="block hover:text-arena"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
                   <circle cx="12" cy="12" r="9" />
                   <path d="M11 9.5c2-1.5 5-.5 5 2s-2 4-3.5 3.5M12 11l-2.5 9" stroke-linecap="round" />
                 </svg>
@@ -273,7 +348,9 @@
       </div>
       <div class="border-t border-fondo/15">
         <p class="mx-auto max-w-7xl px-5 py-6 text-sm text-arena md:px-8">
-          © <span id="anio-actual">2026</span> Sangre de mi tierra. Todos los derechos reservados.
+          ©
+          <span id="anio-actual">2026</span>
+          Sangre de mi tierra. Todos los derechos reservados.
         </p>
       </div>
     </footer>
@@ -305,23 +382,48 @@
          tarjeta clickeada (usando textContent, que es seguro: nunca
          interpreta HTML).
          ============================================================ -->
-    <dialog id="modal-proyecto" class="modal-proyecto m-auto w-[min(64rem,92vw)] max-h-[90vh] overflow-y-auto bg-fondo p-0 text-pino" aria-labelledby="modal-titulo">
+    <dialog
+      id="modal-proyecto"
+      class="modal-proyecto m-auto w-[min(64rem,92vw)] max-h-[90vh] overflow-y-auto bg-fondo p-0 text-pino"
+      aria-labelledby="modal-titulo"
+    >
       <div class="grid grid-cols-1 md:grid-cols-5">
         <div class="aspect-[4/3] bg-arena/40 md:col-span-3 md:aspect-auto">
           <img id="modal-imagen" src="data:," alt="" class="h-full w-full object-cover" />
         </div>
         <div class="relative p-8 md:col-span-2 md:p-10">
-          <button id="modal-cerrar" type="button" class="absolute right-4 top-4 p-2 text-salvia hover:text-pino" aria-label="Cerrar">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <button
+            id="modal-cerrar"
+            type="button"
+            class="absolute right-4 top-4 p-2 text-salvia hover:text-pino"
+            aria-label="Cerrar"
+          >
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
               <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
           <span class="etiqueta">Ficha técnica</span>
           <h2 id="modal-titulo" class="font-serif text-3xl leading-tight md:text-4xl"></h2>
           <dl class="mt-8 space-y-4 border-t border-arena pt-6 text-sm">
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Ubicación</dt><dd id="modal-ubicacion" class="text-right"></dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Año</dt><dd id="modal-anio" class="text-right"></dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-salvia">Superficie</dt><dd id="modal-superficie" class="text-right"></dd></div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Ubicación</dt>
+              <dd id="modal-ubicacion" class="text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Año</dt>
+              <dd id="modal-anio" class="text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-salvia">Superficie</dt>
+              <dd id="modal-superficie" class="text-right"></dd>
+            </div>
           </dl>
           <h3 class="mt-8 text-xs uppercase tracking-[0.2em] text-salvia">Concepto</h3>
           <p id="modal-concepto" class="mt-3 leading-relaxed"></p>
