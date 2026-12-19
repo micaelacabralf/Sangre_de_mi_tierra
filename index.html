@@ -205,6 +205,8 @@
         />
         <!-- Overlay oscuro sutil (verde pino con transparencia) -->
         <div class="absolute inset-0 bg-gradient-to-b from-pino/70 via-pino/55 to-pino/70" aria-hidden="true"></div>
+        <!-- Viñeta: oscurece los bordes de la foto y deja el centro más claro (clase "vineta" en src/input.css) -->
+        <div class="vineta absolute inset-0" aria-hidden="true"></div>
 
         <div class="relative z-10 px-5 text-center text-fondo">
           <h1 class="sombra-texto revelar font-serif text-5xl font-medium tracking-wide sm:text-6xl lg:text-8xl">
@@ -449,8 +451,8 @@
         <div class="grid grid-cols-1 items-center gap-8 text-center md:grid-cols-3 md:text-left">
           <!-- Izquierda: descripción -->
           <p class="mx-auto max-w-xs text-sm leading-relaxed text-fondo/90 md:mx-0">
-            Estudio de diseño de parques y jardines, creado por Aylén Sosa Cañas. Espacios verdes pensados a medida, con
-            especies adaptadas a cada lugar.
+            Estudio de diseño de parques y jardines, creado por Aylén. Espacios verdes pensados a medida, con especies
+            adaptadas a cada lugar.
           </p>
 
           <!-- Centro: logo + Instagram -->

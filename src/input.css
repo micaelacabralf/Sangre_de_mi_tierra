@@ -129,6 +129,13 @@
       hover:bg-tierra hover:text-fondo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tierra;
   }
 
+  /* Viñeta oscura de la portada: degradado circular, transparente en el
+     centro y oscuro en los bordes. Para hacerla más suave o más fuerte,
+     cambiá el 0.75 (opacidad del borde) o el 35% (tamaño del centro claro). */
+  .vineta {
+    background: radial-gradient(ellipse at center, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / 0.75) 100%);
+  }
+
   .etiqueta {
     @apply mb-3 block text-xs font-medium uppercase tracking-[0.3em] text-tierra-oscuro;
   }

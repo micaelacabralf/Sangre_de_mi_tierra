@@ -220,6 +220,7 @@ En todos los casos activar **HTTPS** (certificado SSL gratuito, suele venir incl
 
 | Fecha | Versión | Cambio |
 |---|---|---|
+| 19/12/2026 | 2.2 | Viñeta oscura en la foto de portada (clase `vineta`). En la web se nombra solo a "Aylén" (Sobre mí y pie de página). |
 | 19/12/2026 | 2.1 | Se quitaron los botones de Sobre mí, Servicios ("Pedí tu presupuesto") y Proyectos ("Contactanos"): el contacto ya está en el menú. En Servicios queda un solo título, "Del diseño a la obra verde", en el encabezado verde. |
 | 19/12/2026 | 2.0 | Textos propios en Sobre mí (quiénes somos y filosofía). Nueva página Servicios (qué hacemos y cómo trabajamos) y su lugar en el menú. Etiquetas de sección en color tierra oscuro y palabras destacadas de los títulos en tierra, para que resalten. Nuevo botón secundario. |
 | 19/12/2026 | 1.9 | Fotos reales: 25 fotos agrupadas en 16 proyectos (`assets/img/proyectos/`), con galería en el modal (flechas, contador y teclado). Nueva categoría y filtro "Ambientación". Foto propia en Sobre mí. Se quitó Unsplash de la CSP: la web solo carga imágenes propias. |
